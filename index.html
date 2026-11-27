@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تمكين عضيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: floating glass header and rail over a faint trace of Makkah's district lines; one screen per page.
+     color carries one meaning everywhere: red urgent, amber needs attention, green on track, blue in progress, grey neutral; teal ramp = journey stage */
+  --ink:#13303d; --mute:#4e6872; --teal:#00695f; --on-teal:#ffffff; --amber:#ffc46e;
+  --canvas:#edf3f2; --surface:#ffffff; --line:#d6e2e1; --wash:#e4f2ef; --trace:rgba(19,48,61,.075);
+  --mark:#0f8f82; --track:#cfe9e4; --base:#b8cbc8;
+  --r0:#e6eeed; --r1:#cfe9e4; --r2:#94d1c5; --r3:#45ad9d; --r4:#0f7d70; --mapline:#ffffff; --pin2:#13303d;
+  --crit:#b4232c; --crit-bg:#fde7e7; --warn:#875800; --warn-bg:#fff0d1; --good:#0b6b2a; --good-bg:#dcf4e4; --info:#1b5e8b; --info-bg:#e1eef8; --neu:#4e6872; --neu-bg:#e9eff0;
+  --s0:#e9eff0; --s1:#dcefeb; --s2:#c0e5de; --s3:#8fd0c4; --s4:#52b3a4; --s5:#12897b; --s6:#0a5d54; --s-fg:#13303d; --s-fg-dark:#ffffff;
+  --glass:rgba(255,255,255,.58); --glass-solid:rgba(255,255,255,.9); --glass-edge:rgba(255,255,255,.85); --glass-hi:rgba(255,255,255,1);
+  --groove:rgba(19,48,61,.075); --groove-in:inset 0 1px 2px rgba(19,48,61,.10);
+  --lens:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.72));
+  --lens-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(19,48,61,.07),0 4px 12px rgba(19,48,61,.16),0 1px 2px rgba(19,48,61,.12);
+  --float:0 12px 32px rgba(19,48,61,.12),0 1px 3px rgba(19,48,61,.08);
+  --font-display:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
+  --font-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#e4f0ee; --mute:#9db5b3; --teal:#3dbdad; --on-teal:#06231f;
+    --canvas:#0c1a20; --surface:#13272f; --line:#274049; --wash:#16333a; --trace:rgba(228,240,238,.06);
+    --mark:#2aa898; --track:#1d4a48; --base:#3c565e;
+    --r0:#182f37; --r1:#1d4a48; --r2:#23695f; --r3:#2a8f80; --r4:#43c1af; --mapline:#0c1a20; --pin2:#e4f0ee;
+    --crit:#ff9b9b; --crit-bg:#46191c; --warn:#f2c35b; --warn-bg:#3c2e0c; --good:#7ddb96; --good-bg:#143a25; --info:#8cc4ef; --info-bg:#173246; --neu:#a9bec0; --neu-bg:#22343b;
+    --s0:#22343b; --s1:#1d3f3f; --s2:#1f4d4a; --s3:#236459; --s4:#2a8273; --s5:#3aa794; --s6:#71d1c0; --s-fg:#e4f0ee; --s-fg-dark:#06231f;
+    --glass:rgba(24,46,54,.55); --glass-solid:rgba(19,39,47,.92); --glass-edge:rgba(255,255,255,.13); --glass-hi:rgba(255,255,255,.18);
+    --groove:rgba(0,0,0,.28); --groove-in:inset 0 1px 2px rgba(0,0,0,.35);
+    --lens:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.09));
+    --lens-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 2px rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.4);
+    --float:0 12px 32px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e4f0ee; --mute:#9db5b3; --teal:#3dbdad; --on-teal:#06231f;
+  --canvas:#0c1a20; --surface:#13272f; --line:#274049; --wash:#16333a; --trace:rgba(228,240,238,.06);
+  --mark:#2aa898; --track:#1d4a48; --base:#3c565e;
+  --r0:#182f37; --r1:#1d4a48; --r2:#23695f; --r3:#2a8f80; --r4:#43c1af; --mapline:#0c1a20; --pin2:#e4f0ee;
+  --crit:#ff9b9b; --crit-bg:#46191c; --warn:#f2c35b; --warn-bg:#3c2e0c; --good:#7ddb96; --good-bg:#143a25; --info:#8cc4ef; --info-bg:#173246; --neu:#a9bec0; --neu-bg:#22343b;
+  --s0:#22343b; --s1:#1d3f3f; --s2:#1f4d4a; --s3:#236459; --s4:#2a8273; --s5:#3aa794; --s6:#71d1c0; --s-fg:#e4f0ee; --s-fg-dark:#06231f;
+  --glass:rgba(24,46,54,.55); --glass-solid:rgba(19,39,47,.92); --glass-edge:rgba(255,255,255,.13); --glass-hi:rgba(255,255,255,.18);
+  --groove:rgba(0,0,0,.28); --groove-in:inset 0 1px 2px rgba(0,0,0,.35);
+  --lens:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.09));
+  --lens-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 2px rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.4);
+  --float:0 12px 32px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 15px/1.7 var(--font-body);-webkit-text-size-adjust:100%;display:flex;flex-direction:column;position:relative}
+.trace{position:fixed;inset:0;inline-size:100%;block-size:100%;z-index:0;pointer-events:none}
+.trace path{fill:none;stroke:var(--trace);stroke-width:1.1px;vector-effect:non-scaling-stroke}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;line-height:1.4;text-wrap:balance}
+h1{font-size:1.7rem} h2{font-size:1.14rem} h3{font-size:1.02rem}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+.muted{color:var(--mute)}
+
+/* liquid glass: translucent, blurred, lit from the top edge */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),var(--float)}
+
+.top{position:relative;z-index:5;flex:none;margin:12px 12px 0;border-radius:20px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;color:var(--ink)}
+.brand svg{flex:none}
+.brand strong{display:block;font-family:var(--font-display);font-size:1.12rem;line-height:1.3}
+.brand small{display:block;color:var(--mute);font-size:.8rem;line-height:1.5}
+.top-end{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.demo-pill{display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:2px 12px;font-size:.78rem;color:var(--mute);background:var(--groove)}
+.demo-pill i{inline-size:8px;block-size:8px;border-radius:50%;background:var(--amber)}
+
+.shell{position:relative;z-index:1;flex:1;min-block-size:0;display:grid;grid-template-columns:232px minmax(0,1fr)}
+.rail{margin:12px;margin-inline-end:0;border-radius:22px;padding:12px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.rail h2{font-family:var(--font-body);font-size:.76rem;font-weight:600;color:var(--mute);padding:10px 12px 2px}
+.rail button{display:flex;align-items:center;gap:10px;inline-size:100%;border:1px solid transparent;background:transparent;padding:6px 10px;border-radius:12px;color:var(--ink);cursor:pointer;text-align:start;font-weight:500}
+.rail button svg{flex:none;inline-size:18px;block-size:18px;color:var(--mute)}
+.rail button span.lbl{flex:1}
+.rail button:hover{background:var(--groove)}
+.rail button[aria-current="page"]{background:var(--lens);border-color:var(--glass-edge);box-shadow:var(--lens-shadow);color:var(--teal);font-weight:600}
+.rail button[aria-current="page"] svg{color:var(--teal)}
+.count{font-size:.74rem;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.6}
+.count.crit{background:var(--crit-bg);color:var(--crit)} .count.warn{background:var(--warn-bg);color:var(--warn)}
+main{overflow-y:auto;padding:14px 22px 18px;display:flex;flex-direction:column;min-block-size:0}
+#view{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;min-block-size:0}
+#view>*{min-inline-size:0}
+
+.view-head{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:end}
+.view-head p{max-inline-size:66ch}
+.pg{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--mute)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-inline-size:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.kpi{padding:12px 16px;border-inline-start:1px solid var(--line);display:grid;gap:0}
+.kpi:first-child{border-inline-start:0}
+.kpi span{display:flex;gap:6px;align-items:center;font-weight:500;line-height:1.5}
+.kpi span svg{inline-size:14px;block-size:14px;flex:none}
+.kpi b{display:block;font-size:1.8rem;font-weight:600;line-height:1.35}
+.kpi small{display:block;color:var(--mute);line-height:1.5}
+.kpi.crit span svg{color:var(--crit)} .kpi.warn span svg{color:var(--warn)} .kpi.good span svg{color:var(--good)} .kpi.info span svg{color:var(--info)}
+
+/* journey: running-stitch seam, one station per stage */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.step{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:start;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;inset-inline-start:6px;inset-block:21px -11px;inline-size:2px;background:repeating-linear-gradient(to bottom,var(--mark) 0 7px,transparent 7px 13px)}
+.dot{inline-size:14px;block-size:14px;border-radius:50%;background:var(--surface);border:3px solid var(--mark);margin-block-start:5px}
+.step.is-goal .dot{background:var(--amber);border-color:var(--amber)}
+.step-head{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;line-height:1.5}
+.step-name{font-weight:600}
+.step-rate{color:var(--mute);font-size:.78rem}
+.bar-row{display:flex;align-items:center;gap:8px;min-block-size:20px}
+.bar{display:block;flex:none;block-size:12px;inline-size:calc((100% - 56px) * var(--r,0));min-inline-size:3px;background:var(--mark);border-start-end-radius:4px;border-end-end-radius:4px}
+.bar.base{background:var(--base)}
+.bar-row:hover .bar{filter:brightness(1.12)}
+.bar-val{font-weight:600;font-size:.92rem}
+.brows{display:grid;gap:8px}
+.pair{display:grid;gap:6px}
+.pair-row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;align-items:center}
+.pair-row .bar-row{min-block-size:16px}
+.pair-row .bar{block-size:10px}
+.brow-label{font-size:.9rem;line-height:1.5}
+.legend-row{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--mute);align-items:center}
+.sw{display:inline-block;inline-size:12px;block-size:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+
+.meter{block-size:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.meter i{display:block;block-size:100%;inline-size:var(--w,0%);background:var(--mark);border-radius:999px}
+.seat{display:grid;gap:3px}
+.seat-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.seat-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.8rem;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;padding:8px 0;border-block-end:1px solid var(--line)}
+.list li:last-child{border-block-end:0}
+.task-main{display:grid;gap:2px;flex:1 1 200px;min-inline-size:0}
+.task-who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.big{font-size:1.9rem;font-weight:600;line-height:1.3}
+.stat2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat2>div{background:var(--wash);border-radius:14px;padding:10px 14px}
+.stat2 small{display:block;color:var(--mute)}
+
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.prog header{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:.78rem;border-radius:999px;padding:0 9px;background:var(--groove);color:var(--ink)}
+
+/* status pills: color + icon + word, never color alone */
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:0 9px 0 10px;font-size:.78rem;font-weight:600;white-space:nowrap;line-height:1.75;background:var(--neu-bg);color:var(--neu)}
+.pill svg{inline-size:12px;block-size:12px;flex:none}
+.pill.crit{background:var(--crit-bg);color:var(--crit)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.info{background:var(--info-bg);color:var(--info)}
+.stage{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 10px;font-size:.78rem;font-weight:600;white-space:nowrap;line-height:1.75;color:var(--s-fg)}
+.stage i{display:inline-flex;gap:2px}
+.stage i b{inline-size:4px;block-size:8px;border-radius:2px;background:currentColor;opacity:.25}
+.stage i b.on{opacity:.9}
+.stage.s0{background:var(--s0)} .stage.s1{background:var(--s1)} .stage.s2{background:var(--s2)} .stage.s3{background:var(--s3)} .stage.s4{background:var(--s4)}
+.stage.s5{background:var(--s5);color:var(--s-fg-dark)} .stage.s6{background:var(--s6);color:var(--s-fg-dark)}
+
+/* buttons: primary is solid teal; everything else is light glass */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--glass-edge);background:var(--lens);box-shadow:inset 0 1px 0 var(--glass-hi),0 1px 2px rgba(19,48,61,.12),0 0 0 1px var(--line);color:var(--ink);padding:4px 14px;border-radius:999px;font-weight:500;cursor:pointer;min-block-size:34px}
+.btn:hover{box-shadow:inset 0 1px 0 var(--glass-hi),0 3px 10px rgba(19,48,61,.14),0 0 0 1px var(--teal)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 86%,#fff),var(--teal));border-color:transparent;color:var(--on-teal);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 10px color-mix(in srgb,var(--teal) 35%,transparent)}
+.btn.small{padding:0 12px;font-size:.84rem;min-block-size:30px}
+.btn.danger{color:var(--crit);box-shadow:inset 0 1px 0 var(--glass-hi),0 0 0 1px var(--crit)}
+.btn[aria-current="true"]{color:var(--teal);font-weight:600;box-shadow:var(--lens-shadow)}
+.link{border:0;background:none;padding:0;color:var(--teal);font-weight:600;cursor:pointer;text-align:start;text-decoration:underline;text-underline-offset:3px}
+
+/* segmented control with a sliding glass lens */
+.seg{position:relative;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--groove);box-shadow:var(--groove-in);max-inline-size:100%;overflow-x:auto;scrollbar-width:none;vertical-align:middle}
+.seg::-webkit-scrollbar{display:none}
+.seg label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:3px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:.88rem;font-weight:500;color:var(--mute);min-block-size:30px;transition:color .2s}
+.seg label:hover{color:var(--ink)}
+.seg input{position:absolute;opacity:0;inline-size:1px;block-size:1px;pointer-events:none}
+.seg label.on{color:var(--ink);font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:-2px}
+.field .seg{justify-self:start}
+.seg .thumb{position:absolute;z-index:0;inset-block:3px;left:0;right:auto;inline-size:0;border-radius:999px;background:var(--lens);border:1px solid var(--glass-edge);box-shadow:var(--lens-shadow);-webkit-backdrop-filter:blur(8px) saturate(180%);backdrop-filter:blur(8px) saturate(180%);opacity:0}
+.seg.ready .thumb{transition:transform .38s cubic-bezier(.34,1.45,.55,1),width .38s cubic-bezier(.34,1.45,.55,1),opacity .2s}
+.seg.block{display:flex;inline-size:100%}
+.seg.block label{flex:1 0 auto;justify-content:center}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.toolbar .field{flex:0 1 220px}
+.toolbar .field.grow{flex:1 1 200px}
+.field{display:grid;gap:4px;font-size:.88rem;font-weight:500;align-content:start}
+.field input,.field select{inline-size:100%;min-block-size:38px;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:400;box-shadow:var(--groove-in)}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:14px 55%,19px 55%;background-size:5px 5px;background-repeat:no-repeat;padding-inline-end:12px;padding-inline-start:30px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:start}
+.form-grid .field.wide{grid-column:1 / -1}
+.form-error{color:var(--crit);background:var(--crit-bg);border-radius:12px;padding:8px 12px}
+
+.table-wrap{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+table{border-collapse:collapse;inline-size:100%;min-inline-size:680px}
+table.compact{min-inline-size:0}
+th,td{padding:7px 12px;text-align:start;border-block-end:1px solid var(--line);vertical-align:middle}
+th{font-size:.8rem;font-weight:600;color:var(--mute);background:var(--canvas);white-space:nowrap}
+tbody tr:last-child td{border-block-end:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--wash) 55%,transparent)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.pager .nums{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--groove);box-shadow:var(--groove-in)}
+.pager .nums .btn{background:transparent;box-shadow:none;border-color:transparent;min-block-size:28px}
+.pager .nums .btn[aria-current="true"]{background:var(--lens);border-color:var(--glass-edge);box-shadow:var(--lens-shadow)}
+.errs{margin:8px 0 0;padding-inline-start:20px}
+
+/* map: the map fills its card; controls float on it as glass */
+.map-page{flex:1;min-block-size:520px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.map-card{padding:0;overflow:hidden;grid-template-rows:minmax(0,1fr);align-content:stretch}
+.map-wrap{position:relative;min-block-size:320px;background:var(--canvas);overflow:hidden;touch-action:none;cursor:grab}
+.map-wrap.drag{cursor:grabbing}
+#map{position:absolute;inset:0;inline-size:100%;block-size:100%;display:block}
+#map .d{stroke:var(--mapline);stroke-width:1.2px;vector-effect:non-scaling-stroke;cursor:pointer}
+#map .d:hover{filter:brightness(1.06)}
+#map .d.on{stroke:var(--ink);stroke-width:2.5px}
+#map .lab{fill:var(--ink);stroke:var(--surface);paint-order:stroke;stroke-linejoin:round;font-family:var(--font-body);font-weight:600;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+#map .pin{cursor:pointer}
+#map .pin .hit{fill:transparent}
+#map .pin .ring{fill:var(--surface)}
+#map .pin.p .face{fill:var(--amber)}
+#map .pin.e .face{fill:var(--pin2)}
+#map .pin.on .ring{fill:var(--ink)}
+.hud{position:absolute;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud-top{inset-block-start:10px;inset-inline:10px;justify-content:space-between}
+.hud-top .glass{border-radius:999px;padding:4px}
+.hud-top .seg{background:transparent;box-shadow:none}
+.layers{display:flex;gap:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:500;cursor:pointer;border-radius:999px;padding:3px 12px;min-block-size:30px;color:var(--mute);border:1px solid transparent}
+.chip input{position:absolute;opacity:0;inline-size:1px;block-size:1px}
+.chip.on{background:var(--lens);border-color:var(--glass-edge);box-shadow:var(--lens-shadow);color:var(--ink);font-weight:600}
+.chip:not(.on) svg{opacity:.35}
+.chip:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:-2px}
+.hud-zoom{inset-inline-end:10px;inset-block-end:58px;flex-direction:column;gap:0;border-radius:18px;padding:4px}
+.hud-zoom button{inline-size:36px;block-size:36px;border:0;background:transparent;border-radius:12px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--ink);display:grid;place-items:center}
+.hud-zoom button:hover{background:var(--groove)}
+.hud-zoom button svg{inline-size:16px;block-size:16px}
+.hud-legend{inset-inline-start:10px;inset-block-end:10px;border-radius:14px;padding:6px 12px;display:grid;gap:3px;min-inline-size:220px}
+.ramp{display:flex;gap:2px}
+.ramp span{flex:1;block-size:10px}
+.ramp span:first-child{border-start-start-radius:4px;border-end-start-radius:4px}
+.ramp span:last-child{border-start-end-radius:4px;border-end-end-radius:4px}
+.ramp-lab{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute)}
+#map-tip{position:absolute;z-index:3;pointer-events:none;border-radius:12px;padding:6px 12px;font-size:.84rem;line-height:1.5;max-inline-size:240px;color:var(--ink)}
+#map-tip b{display:block;font-size:.95rem}
+.map-side{overflow-y:auto;align-content:start}
+.drows{list-style:none;margin:0;padding:0;display:grid}
+.drows button{display:flex;justify-content:space-between;inline-size:100%;border:0;border-block-end:1px solid var(--line);background:transparent;padding:6px 4px;cursor:pointer;text-align:start;border-radius:0}
+.drows button:hover{background:var(--wash)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0}
+.kv dt{color:var(--mute)} .kv dd{margin:0;font-weight:600;text-align:end}
+
+dialog{border:1px solid var(--glass-edge);border-radius:22px;padding:0;inline-size:min(740px,100% - 24px);max-block-size:min(88dvh,100% - 24px);background:var(--glass-solid);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);color:var(--ink);box-shadow:inset 0 1px 0 var(--glass-hi),0 24px 70px rgb(0 0 0 / .3)}
+dialog::backdrop{background:rgb(8 24 30 / .35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-block-end:1px solid var(--line);position:sticky;inset-block-start:0;background:var(--glass-solid);z-index:2}
+.dlg-body{padding:16px 20px;display:grid;gap:14px}
+.dlg-body section{display:grid;gap:6px}
+.dlg-foot{display:flex;flex-wrap:wrap;gap:10px;padding:12px 20px;border-block-start:1px solid var(--line);position:sticky;inset-block-end:0;background:var(--glass-solid);z-index:2}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--wash);border-radius:16px;padding:12px 14px}
+.calc small{display:block;color:var(--mute);line-height:1.5}
+.calc b{font-size:1.12rem;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;margin:0}
+.facts dt{color:var(--mute);font-size:.8rem}
+.facts dd{margin:0;font-weight:500}
+.meaning{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.meaning li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start}
+
+#toast{position:fixed;inset-block-end:18px;inset-inline:16px;margin:0 auto;inline-size:fit-content;max-inline-size:min(560px,100% - 32px);padding:10px 18px;border-radius:16px;z-index:50;color:var(--ink)}
+#toast.error{color:var(--crit);border-color:var(--crit)}
+
+/* presentation mode */
+.present-bar{display:none}
+body.present .rail{display:none}
+body.present .shell{grid-template-columns:minmax(0,1fr)}
+body.present main{padding:16px max(24px,4vw) 90px}
+body.present .present-bar{display:flex;position:fixed;inset-block-end:16px;inset-inline:0;margin:0 auto;inline-size:fit-content;z-index:20;gap:8px;align-items:center;padding:6px;border-radius:999px}
+body.present .present-bar span{min-inline-size:150px;text-align:center;font-weight:600}
+body.present .page-tools{display:none}
+
+.pair-row.wide{grid-template-columns:minmax(8.5em,13em) minmax(0,1fr)}
+.toolbar .field.segf{flex:1 1 auto;min-inline-size:0}
+.crafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.craft header{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.craft h3{font-size:1rem}
+.craft{gap:8px}
+.craft-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.82rem;color:var(--mute);line-height:1.5}
+.craft .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;background:var(--wash);border-radius:12px;padding:4px}
+.craft .actions{margin-block-start:auto}
+.craft .actions .btn{white-space:nowrap}
+.tile-tools{display:flex;gap:2px;flex:none;margin-block-start:-3px}
+.tile-tools .btn.icon{inline-size:28px;min-block-size:28px}
+.craft h3{font-size:.95rem;line-height:1.4}
+a.btn{text-decoration:none}
+.btn.icon{padding:0;inline-size:32px}
+.btn.icon svg{inline-size:16px;block-size:16px}
+.demand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demand .pair{gap:5px}
+.demand .pair-row .bar-row{min-block-size:14px}
+.demand .bar-val{line-height:1.2}
+.cat-t th,.cat-t td{text-align:center}
+.cat-t th[scope=row]{text-align:start;font-weight:500;white-space:nowrap}
+.craft .nums b{display:block;font-size:1.15rem;line-height:1.3}
+.craft .nums span{font-size:.74rem;color:var(--mute);line-height:1.3;white-space:nowrap}
+.hud-craft{border-radius:999px;padding:2px 4px;display:flex;align-items:center}
+.hud-craft select{border:0;background:transparent;font:inherit;font-size:.86rem;font-weight:500;color:var(--ink);padding:4px 10px;max-inline-size:230px;cursor:pointer}
+.map-wrap.placing{cursor:crosshair}
+.place-note{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:8px 12px;display:grid;gap:6px}
+.loc-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+input.ltr{direction:ltr;text-align:left}
+@media (max-width:1100px){ .grid3{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3>.wide{grid-column:1 / -1} }
+@media (max-width:999px){
+  body{display:block;height:auto}
+  html{height:auto}
+  .shell{display:block}
+  .top{position:relative}
+  .rail{position:sticky;inset-block-start:8px;z-index:6;flex-direction:row;overflow-x:auto;margin:10px 12px 0;padding:5px;border-radius:999px;scrollbar-width:none}
+  .rail h2{display:none}
+  .rail button{inline-size:auto;flex:none;border-radius:999px;padding:4px 14px}
+  .rail button svg{display:none}
+  main{overflow:visible;padding:14px 16px}
+  .map-page{grid-template-columns:minmax(0,1fr)}
+  .map-wrap{block-size:64vh}
+  body.present main{padding-block-end:96px}
+}
+@media (max-width:760px){
+  .grid3,.grid2,.demand{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(odd){border-inline-start:0}
+  .kpi:nth-child(n+3){border-block-start:1px solid var(--line)}
+  .kpi span{min-block-size:3em}
+  h1{font-size:1.45rem}
+  .top-end .demo-pill{display:none}
+  .hud-legend{min-inline-size:0;inset-inline-end:58px}
+  .meaning li{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){ .seg.ready .thumb{transition:none} .btn:active{transform:none} }
+@media (prefers-reduced-transparency: reduce){ .glass,dialog{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none} }
+</style>
+</head>
+<body>
+<svg class="trace" id="trace" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+<header class="top glass">
+  <div class="brand">
+    <svg viewBox="0 0 134 55" width="84" height="35" fill="none" role="img" aria-label="عضيد">
+      <g stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M124 23c-4-6-11-7-15-3-5 4-2 9 3 11 4 2 8 2 12 0-9 5-20 5-27 2-5-3-9-2-14 3-3 4-8 6-14 6"/>
+        <path d="M90 33c-3 2-7 3-11 3H62c3-8 11-16 20-16 6 0 8 4 5 9-3 5-12 7-23 7H55c-4 0-5-4-5-7 0 5-3 7-8 7H29"/>
+        <path d="M23 23c0 4 7 8 7 12 0 5-11 6-18 3"/>
+      </g>
+      <circle cx="79" cy="10" r="3.5" fill="#ffc46e"/>
+      <g fill="currentColor"><circle cx="44" cy="46" r="2.7"/><circle cx="52" cy="46" r="2.7"/></g>
+    </svg>
+    <div><strong>لوحة التمكين</strong><small>من الاحتياج إلى الدخل في مكة المكرمة</small></div>
+  </div>
+  <div class="top-end">
+    <span class="demo-pill"><i aria-hidden="true"></i>بيانات وهمية للعرض</span>
+    <button class="btn small" type="button" data-act="legend">معاني الألوان</button>
+    <button class="btn small primary" type="button" data-act="present">وضع العرض</button>
+  </div>
+</header>
+<div class="shell">
+  <nav class="rail glass" id="rail" aria-label="الصفحات"></nav>
+  <main id="main">
+    <div id="view"></div>
+  </main>
+</div>
+<div class="present-bar glass" id="present-bar">
+  <button class="btn small" type="button" data-act="step" data-d="-1">السابق</button>
+  <span id="present-pos"></span>
+  <button class="btn small" type="button" data-act="step" data-d="1">التالي</button>
+  <button class="btn small" type="button" data-act="present-end">إنهاء العرض</button>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title"></h2><button class="btn small" type="button" data-act="close">إغلاق</button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+  <div class="dlg-foot" id="dlg-foot"></div>
+</dialog>
+<p id="toast" class="glass" role="status" hidden></p>
+<script id="geo" type="application/json">{"city":"مكة المكرمة","src":"Saudi-Arabia-Regions-Cities-and-Districts · GPL-2.0","d":[{"n":"العدل","c":[456,-247],"r":[[664,-320,648,-374,642,-387,632,-383,620,-380,597,-379,581,-378,559,-373,540,-367,517,-357,507,-352,486,-335,476,-329,458,-323,417,-314,402,-309,387,-302,378,-297,367,-288,357,-278,326,-238,317,-227,303,-205,288,-177,276,-166,266,-161,266,-160,280,-141,322,-92,328,-90,357,-71,365,-82,378,-95,645,-293,650,-302,648,-312,653,-318]]},{"n":"الروضة","c":[228,-55],"r":[[322,-92,301,-99,285,-102,276,-102,257,-101,220,-96,211,-93,188,-82,168,-77,146,-74,128,-69,127,-73,113,-71,96,-67,67,-64,72,-59,88,-28,95,-13,97,-6,101,-1,149,5,155,-4,163,-12,168,-15,181,-17,209,-18,232,-13,252,-14,273,-26,276,-30,285,-27,286,-36,282,-47,288,-49,313,-35,315,-39,339,-73,344,-75,357,-71,328,-90]]},{"n":"المعابدة","c":[173,-127],"r":[[266,-160,257,-159,247,-159,192,-172,160,-178,133,-179,121,-180,115,-188,110,-190,93,-193,89,-192,84,-189,78,-177,88,-163,94,-166,105,-161,109,-154,115,-151,115,-139,122,-123,113,-115,108,-107,112,-99,109,-91,111,-79,113,-71,127,-73,128,-69,146,-74,168,-77,188,-82,211,-93,220,-96,257,-101,276,-102,285,-102,301,-99,322,-92,280,-141]]},{"n":"الخنساء","c":[177,-228],"r":[[266,-161,252,-182,241,-203,224,-238,209,-266,197,-297,189,-319,177,-340,171,-337,163,-336,155,-327,149,-326,143,-314,143,-306,139,-295,145,-286,137,-273,138,-263,135,-256,135,-246,124,-245,117,-248,115,-238,118,-234,126,-231,129,-227,128,-215,135,-187,133,-179,160,-178,192,-172,247,-159,257,-159,266,-160]]},{"n":"الجميزة","c":[64,-150],"r":[[89,-192,88,-204,89,-209,79,-214,75,-206,62,-189,54,-184,42,-180,33,-180,29,-178,25,-166,18,-155,14,-146,13,-134,17,-131,33,-125,44,-127,49,-127,61,-119,68,-121,79,-115,85,-107,92,-101,99,-102,108,-107,113,-115,122,-123,115,-139,115,-151,109,-154,105,-161,94,-166,88,-163,78,-177,84,-189]]},{"n":"جبل النور","c":[411,-369],"r":[[642,-387,631,-410,621,-442,598,-531,590,-529,579,-521,564,-514,568,-507,545,-499,548,-492,535,-486,529,-501,517,-488,500,-478,508,-464,505,-462,495,-469,491,-464,470,-450,454,-437,438,-431,418,-428,393,-423,371,-423,373,-418,368,-412,369,-403,355,-397,346,-407,338,-404,334,-400,324,-398,326,-391,326,-382,319,-383,313,-395,303,-391,288,-383,287,-384,270,-379,274,-365,265,-365,258,-383,251,-370,246,-347,249,-331,243,-329,231,-306,229,-287,222,-288,219,-298,210,-301,209,-297,197,-297,209,-266,224,-238,241,-203,252,-182,266,-161,276,-166,288,-177,303,-205,317,-227,326,-238,357,-278,367,-288,378,-297,387,-302,402,-309,417,-314,458,-323,476,-329,486,-335,507,-352,517,-357,540,-367,559,-373,581,-378,597,-379,620,-380,632,-383]]},{"n":"الهنداوية","c":[-239,57],"r":[[-181,-6,-201,0,-211,2,-224,0,-273,-18,-298,-21,-333,-23,-329,-5,-325,21,-305,19,-304,24,-308,33,-309,48,-311,57,-299,63,-290,75,-299,91,-292,95,-301,106,-312,109,-292,123,-288,131,-287,138,-269,137,-255,133,-184,115,-170,113,-176,95,-179,80,-180,62]]},{"n":"الرصيفة","c":[-360,86],"r":[[-333,-23,-352,-23,-362,-22,-379,-18,-393,-10,-432,18,-408,122,-402,148,-397,178,-394,188,-387,205,-378,220,-368,231,-358,239,-356,234,-357,229,-334,222,-319,222,-318,202,-311,199,-299,186,-261,142,-255,133,-269,137,-287,138,-288,131,-292,123,-312,109,-301,106,-292,95,-299,91,-290,75,-299,63,-311,57,-309,48,-308,33,-304,24,-305,19,-325,21,-329,-5]]},{"n":"جرهم","c":[-119,160],"r":[[-75,106,-81,108,-100,106,-101,112,-106,113,-115,112,-126,112,-155,112,-170,113,-163,141,-161,154,-150,232,-149,235,-143,241,-132,239,-109,216,-102,209,-93,196,-82,178,-77,167,-69,143,-66,137,-48,112,-74,112]]},{"n":"الخالدية","c":[-221,196],"r":[[-255,133,-261,142,-299,186,-311,199,-318,202,-319,222,-334,222,-357,229,-356,234,-358,239,-345,247,-329,254,-317,257,-278,266,-259,267,-202,268,-180,270,-168,273,-155,279,-154,260,-149,235,-150,232,-161,154,-163,141,-170,113,-184,115]]},{"n":"المسفلة","c":[-39,176],"r":[[-93,196,-88,200,-61,210,-53,214,-10,249,-3,251,2,240,9,232,18,228,11,214,0,179,-2,174,4,159,2,123,-2,111,-48,112,-66,137,-69,143,-77,167,-82,178]]},{"n":"التقوى","c":[-68,283],"r":[[-149,235,-154,260,-155,279,-155,279,-140,288,-131,296,-117,312,-101,335,-97,341,-85,350,-73,357,-57,362,-46,364,-22,364,0,369,6,371,-2,358,-7,348,-7,342,-5,315,-4,263,-3,251,-10,249,-53,214,-61,210,-88,200,-93,196,-102,209,-109,216,-132,239,-143,241]]},{"n":"كدي","c":[147,264],"r":[[-3,251,-4,263,-5,315,-7,342,-7,348,-2,358,6,371,7,371,47,383,62,385,71,384,82,380,93,371,114,347,127,338,138,335,182,331,190,329,201,324,211,313,233,286,245,280,227,271,217,264,232,258,228,233,227,222,228,213,242,152,228,145,221,134,186,99,161,76,152,61,155,79,154,89,146,96,143,95,137,121,132,137,127,150,119,180,114,194,101,214,93,223,80,235,75,238,54,247,51,245,47,231,42,223,37,219,18,228,9,232,2,240]]},{"n":"القرارة والنقا","c":[-5,-73],"r":[[6,-90,-7,-91,-19,-94,-26,-98,-35,-105,-33,-78,-36,-71,-30,-55,-22,-53,-2,-54,-3,-45,-2,-28,7,-32,19,-33,22,-43,22,-56,20,-66,20,-83,21,-89]]},{"n":"الحرم","c":[-2,-4],"r":[[-2,-28,-10,-20,-20,-6,-23,2,-22,11,-19,18,-7,20,-2,20,14,8,14,-1,12,-26,19,-33,7,-32]]},{"n":"حارة الباب والشامية","c":[-33,-28],"r":[[-30,-55,-47,-49,-54,-48,-65,-42,-60,-32,-57,-22,-61,-12,-47,3,-41,6,-31,5,-23,2,-20,-6,-10,-20,-2,-28,-3,-45,-2,-54,-22,-53]]},{"n":"التيسير","c":[-144,-59],"r":[[-114,-18,-108,-31,-106,-49,-100,-56,-98,-71,-93,-82,-93,-88,-98,-100,-105,-117,-138,-101,-145,-98,-168,-93,-183,-96,-182,-76,-181,-55,-181,-6,-147,-12,-115,-18]]},{"n":"جرول","c":[-64,-80],"r":[[-35,-105,-43,-110,-60,-125,-67,-128,-82,-128,-105,-117,-98,-100,-93,-88,-93,-82,-98,-71,-100,-56,-106,-49,-108,-31,-114,-18,-105,-18,-82,-16,-70,-15,-61,-12,-57,-22,-60,-32,-65,-42,-54,-48,-47,-49,-30,-55,-36,-71,-33,-78]]},{"n":"المشاعر","c":[987,334],"r":[[357,-71,344,-75,339,-73,315,-39,313,-35,333,-25,320,-9,322,-6,336,-9,347,-9,361,-4,357,2,363,6,437,63,451,77,467,108,472,111,511,125,519,128,522,132,530,136,543,140,551,148,561,159,573,176,584,185,600,186,618,193,625,196,639,201,640,208,642,213,646,227,653,233,649,239,659,252,664,266,658,282,654,286,666,298,672,304,659,311,623,328,616,330,545,355,453,385,466,429,471,441,478,454,489,472,511,495,543,526,561,546,591,575,607,586,621,592,646,599,790,632,862,648,881,652,900,659,910,665,923,672,944,691,961,709,1042,800,1052,811,1070,827,1081,836,1098,848,1112,857,1227,919,1266,940,1280,946,1302,955,1325,960,1341,962,1357,963,1372,963,1395,960,1420,956,1511,936,1523,934,1545,931,1559,931,1579,931,1599,933,1667,943,1693,944,1730,943,1731,927,1729,918,1700,849,1692,826,1689,813,1686,792,1674,661,1670,641,1666,626,1623,500,1617,487,1608,468,1598,453,1539,367,1506,329,1482,323,1478,306,1474,299,1462,288,1449,279,1435,266,1432,259,1401,239,1384,231,1312,199,1304,194,1298,185,1277,119,1264,86,1258,75,1137,-111,1130,-119,1119,-129,1109,-135,1045,-165,1025,-178,979,-213,969,-223,956,-239,938,-270,936,-269,914,-302,904,-327,891,-358,864,-351,863,-352,837,-344,834,-356,810,-354,803,-352,783,-341,779,-340,732,-335,726,-331,722,-315,716,-308,672,-290,664,-320,653,-318,648,-312,650,-302,645,-293,378,-95,365,-82]]},{"n":"المرسلات","c":[508,173],"r":[[363,6,379,40,387,46,383,62,389,64,384,82,395,84,378,97,380,99,368,108,376,117,402,146,409,153,449,184,475,204,485,211,616,275,625,281,638,291,659,311,672,304,666,298,654,286,658,282,664,266,659,252,649,239,653,233,646,227,642,213,640,208,639,201,625,196,618,193,600,186,584,185,573,176,561,159,551,148,543,140,530,136,522,132,519,128,511,125,472,111,467,108,451,77,437,63]]},{"n":"العزيزية","c":[282,72],"r":[[149,5,147,13,143,17,141,24,148,35,146,48,147,54,152,61,161,76,186,99,221,134,228,145,242,152,295,179,300,183,303,190,323,165,354,137,376,117,368,108,380,99,378,97,395,84,384,82,389,64,383,62,387,46,379,40,363,6,357,2,361,-4,347,-9,336,-9,322,-6,320,-9,333,-25,313,-35,288,-49,282,-47,286,-36,285,-27,276,-30,273,-26,252,-14,232,-13,209,-18,181,-17,168,-15,163,-12,155,-4]]},{"n":"الجامعة","c":[498,294],"r":[[659,311,638,291,625,281,616,275,485,211,475,204,449,184,409,153,402,146,376,117,354,137,323,165,303,190,319,230,326,253,330,283,338,301,341,303,360,308,376,307,377,304,387,303,391,305,419,302,424,303,433,318,437,328,453,385,545,355,616,330,623,328]]},{"n":"النسيم","c":[383,388],"r":[[245,280,269,330,287,360,325,424,331,439,339,449,350,459,355,467,367,494,375,515,379,535,379,553,374,568,367,589,349,612,335,615,341,645,445,629,515,619,646,599,621,592,607,586,591,575,561,546,543,526,511,495,489,472,478,454,471,441,466,429,453,385,437,328,433,318,424,303,419,302,391,305,387,303,377,304,376,307,360,308,341,303,338,301,330,283,326,253,319,230,303,190,300,183,295,179,242,152,228,213,227,222,228,233,232,258,217,264,227,271]]},{"n":"الزهراء","c":[-240,-53],"r":[[-181,-6,-181,-55,-182,-76,-183,-96,-204,-107,-212,-110,-217,-108,-232,-100,-240,-100,-251,-108,-281,-76,-287,-80,-288,-90,-294,-91,-301,-82,-305,-72,-322,-60,-334,-60,-336,-47,-344,-48,-343,-38,-333,-23,-298,-21,-273,-18,-224,0,-211,2,-201,0]]},{"n":"الضيافة","c":[-234,-140],"r":[[-183,-96,-191,-124,-195,-132,-200,-148,-205,-185,-236,-178,-249,-177,-317,-174,-338,-172,-338,-167,-322,-163,-317,-159,-279,-133,-270,-126,-251,-108,-240,-100,-232,-100,-217,-108,-212,-110,-204,-107]]},{"n":"البيبان","c":[-172,-143],"r":[[-138,-101,-140,-111,-155,-191,-179,-187,-205,-185,-200,-148,-195,-132,-191,-124,-183,-96,-168,-93,-145,-98]]},{"n":"الحجون","c":[-112,-144],"r":[[17,-131,13,-134,-2,-141,-21,-148,-36,-156,-48,-160,-75,-166,-118,-176,-134,-189,-143,-192,-155,-191,-140,-111,-138,-101,-105,-117,-82,-128,-67,-128,-60,-125,-43,-110,-35,-105,-26,-98,-19,-94,-7,-91,6,-90]]},{"n":"الطندباوي","c":[-116,69],"r":[[-75,106,-77,96,-86,91,-82,72,-83,64,-88,54,-85,37,-87,23,-87,-5,-82,-16,-105,-18,-114,-18,-115,-18,-117,-6,-121,-1,-127,14,-134,30,-143,60,-151,89,-155,112,-126,112,-115,112,-106,113,-101,112,-100,106,-81,108]]},{"n":"الشبيكة","c":[-59,49],"r":[[-48,112,-35,80,-32,60,-33,34,-34,23,-41,6,-47,3,-61,-12,-70,-15,-82,-16,-87,-5,-87,23,-85,37,-88,54,-83,64,-82,72,-86,91,-77,96,-75,106,-74,112]]},{"n":"الهجلة","c":[-10,67],"r":[[-2,111,3,103,7,98,17,95,13,72,17,57,16,52,5,23,-7,20,-19,18,-22,11,-23,2,-31,5,-41,6,-34,23,-33,34,-32,60,-35,80,-48,112]]},{"n":"المنصور","c":[-159,36],"r":[[-170,113,-155,112,-151,89,-143,60,-134,30,-127,14,-121,-1,-117,-6,-115,-18,-147,-12,-181,-6,-180,62,-179,80,-176,95]]},{"n":"الكعكية","c":[-121,444],"r":[[-155,279,-161,318,-169,354,-176,380,-205,506,-209,519,-206,529,-212,567,-196,569,-172,567,-134,567,-129,581,-123,579,-120,582,-98,586,-86,554,-54,462,-54,460,-30,446,-35,436,-34,430,-30,430,-12,418,-8,415,-6,405,-4,385,-2,381,0,369,-22,364,-46,364,-57,362,-73,357,-85,350,-97,341,-101,335,-117,312,-131,296,-140,288]]},{"n":"الشوقية","c":[-276,366],"r":[[-378,220,-397,233,-383,253,-381,260,-366,360,-362,381,-363,383,-395,388,-397,392,-384,467,-326,461,-302,460,-282,463,-271,467,-255,475,-238,487,-209,519,-205,506,-176,380,-169,354,-161,318,-155,279,-155,279,-168,273,-180,270,-202,268,-259,267,-278,266,-317,257,-329,254,-345,247,-358,239,-368,231]]},{"n":"الهجرة","c":[226,481],"r":[[7,371,28,395,110,514,141,562,196,642,227,688,283,665,309,654,324,649,341,645,335,615,349,612,367,589,374,568,379,553,379,535,375,515,367,494,355,467,350,459,339,449,331,439,325,424,287,360,269,330,245,280,233,286,211,313,201,324,190,329,182,331,138,335,127,338,114,347,93,371,82,380,71,384,62,385,47,383]]},{"n":"بطحاء قريش","c":[41,658],"r":[[0,369,-2,381,-4,385,-6,405,-8,415,-12,418,-30,430,-34,430,-35,436,-30,446,-54,460,-54,462,-86,554,-98,586,-110,642,-111,651,-111,665,-107,706,-104,719,-99,731,-66,771,-59,773,-55,778,-2,799,37,812,59,823,67,822,68,829,91,827,94,836,134,813,158,812,171,806,181,800,219,773,227,766,251,741,260,737,286,733,294,730,319,718,324,715,328,708,341,647,341,645,324,649,309,654,283,665,227,688,196,642,141,562,110,514,28,395,7,371,6,371]]},{"n":"شرائع المجاهدين","c":[1086,-978],"r":[[1115,-1212,1111,-1210,1089,-1218,1075,-1222,1066,-1220,1065,-1225,1044,-1230,1035,-1235,1029,-1235,1024,-1239,1023,-1248,1008,-1244,1004,-1240,995,-1244,983,-1244,979,-1240,963,-1233,956,-1235,949,-1241,939,-1258,804,-1277,829,-1222,855,-1181,870,-1147,898,-1088,919,-1035,929,-1014,927,-1013,938,-994,949,-984,950,-980,965,-966,971,-955,973,-934,972,-916,988,-903,1018,-883,1047,-834,1081,-794,1130,-735,1137,-703,1131,-684,1131,-679,1139,-668,1141,-642,1160,-641,1174,-643,1267,-654,1283,-654,1310,-652,1322,-651,1310,-652,1313,-694,1314,-708,1311,-732,1304,-753,1268,-842,1182,-1054,1173,-1077,1170,-1087,1138,-1221,1133,-1220]]},{"n":"العوالي","c":[847,1083],"r":[[646,599,515,619,445,629,341,645,341,647,328,708,324,715,319,718,294,730,286,733,260,737,280,766,307,797,326,818,332,831,305,835,371,1011,382,1005,425,985,432,999,435,998,436,1017,446,1017,447,1029,451,1029,452,1039,462,1039,464,1062,470,1060,478,1067,479,1106,459,1130,492,1188,497,1192,502,1208,499,1209,504,1223,513,1220,514,1224,523,1233,527,1229,533,1240,565,1266,624,1312,680,1371,732,1436,815,1547,868,1623,887,1658,904,1641,922,1625,936,1616,973,1594,985,1586,997,1574,1010,1561,1023,1544,1035,1522,1040,1511,1060,1454,1070,1432,1080,1417,1094,1400,1107,1389,1117,1382,1133,1373,1147,1368,1180,1360,1199,1355,1219,1347,1234,1338,1251,1325,1260,1319,1276,1302,1288,1299,1303,1299,1325,1298,1352,1291,1379,1281,1389,1274,1399,1264,1410,1248,1427,1207,1430,1203,1438,1195,1465,1180,1490,1165,1505,1154,1522,1140,1548,1117,1568,1101,1583,1090,1609,1076,1641,1059,1651,1054,1667,1042,1678,1034,1690,1021,1701,1008,1713,988,1725,963,1730,943,1693,944,1667,943,1599,933,1579,931,1559,931,1545,931,1523,934,1511,936,1420,956,1395,960,1372,963,1357,963,1341,962,1325,960,1302,955,1280,946,1266,940,1227,919,1112,857,1098,848,1081,836,1070,827,1052,811,1042,800,961,709,944,691,923,672,910,665,900,659,881,652,862,648,790,632]]},{"n":"الشرائع","c":[827,-890],"r":[[804,-1277,748,-1277,662,-1260,539,-1233,615,-1000,747,-699,779,-601,801,-540,866,-572,883,-579,902,-585,917,-588,1016,-604,1032,-610,1085,-637,1099,-642,1112,-644,1122,-644,1141,-642,1139,-668,1131,-679,1131,-684,1137,-703,1130,-735,1081,-794,1047,-834,1018,-883,988,-903,972,-916,973,-934,971,-955,965,-966,950,-980,949,-984,938,-994,927,-1013,929,-1014,919,-1035,898,-1088,870,-1147,855,-1181,829,-1222],[1141,-642,1122,-644,1112,-644,1099,-642,1085,-637,1032,-610,1016,-604,1056,-525,1107,-426,1247,-487,1209,-559,1177,-625,1174,-643,1160,-641]]},{"n":"الراشدية","c":[1483,-605],"r":[[1310,-652,1308,-642,1305,-638,1307,-613,1310,-603,1315,-587,1321,-577,1329,-570,1363,-555,1403,-538,1457,-518,1463,-519,1469,-520,1527,-499,1543,-497,1618,-514,1607,-568,1604,-602,1605,-622,1607,-643,1617,-704,1549,-707,1529,-708,1514,-706,1425,-678,1348,-655,1340,-653,1322,-651]]},{"n":"الخضراء","c":[1378,3],"r":[[664,-320,672,-290,716,-308,722,-315,726,-331,732,-335,779,-340,783,-341,803,-352,810,-354,834,-356,837,-344,863,-352,864,-351,891,-358,904,-327,914,-302,936,-269,938,-270,956,-239,969,-223,979,-213,1025,-178,1045,-165,1109,-135,1119,-129,1130,-119,1137,-111,1258,75,1264,86,1277,119,1298,185,1304,194,1312,199,1384,231,1401,239,1432,259,1435,266,1449,279,1462,288,1474,299,1478,306,1482,323,1506,329,1539,367,1538,344,1533,320,1526,279,1522,250,1522,235,1523,219,1529,164,1536,92,1541,63,1570,-67,1584,-133,1486,-158,1485,-155,1458,-150,1454,-158,1428,-145,1415,-162,1402,-183,1384,-178,1370,-176,1368,-175,1342,-191,1280,-229,1199,-278,1187,-286,1181,-293,1157,-329,1107,-426,1056,-525,1016,-604,917,-588,902,-585,883,-579,866,-572,801,-540,787,-533,771,-522,757,-511,743,-497,730,-480,706,-446,672,-409,663,-399,653,-392,642,-387,648,-374]]},{"n":"الملك فهد","c":[-835,341],"r":[[-432,18,-485,57,-508,70,-526,77,-547,82,-560,83,-638,85,-666,90,-747,108,-772,111,-798,109,-844,105,-876,102,-905,100,-921,101,-935,104,-950,111,-960,117,-975,132,-1000,166,-1043,225,-1056,243,-1140,360,-1155,381,-1167,396,-1179,409,-1197,424,-1219,440,-1268,468,-1374,529,-1407,549,-1457,583,-1549,645,-1590,672,-1602,679,-1618,686,-1635,692,-1647,695,-1676,698,-1743,700,-1846,703,-1902,704,-1899,723,-1892,755,-1885,778,-1869,817,-1862,832,-1826,893,-1809,921,-1767,883,-1746,871,-1732,866,-1719,865,-1702,867,-1669,874,-1598,891,-1571,895,-1557,896,-1534,893,-1519,890,-1508,886,-1421,860,-1367,844,-1294,822,-1276,818,-1252,813,-1234,811,-1213,810,-1195,811,-1163,811,-1140,806,-1105,791,-1086,786,-1080,782,-1076,776,-1050,698,-1014,633,-985,602,-977,595,-962,589,-909,578,-888,575,-814,576,-699,568,-581,528,-553,513,-544,511,-490,516,-484,516,-451,491,-417,471,-411,469,-384,467,-397,392,-395,388,-363,383,-362,381,-366,360,-381,260,-383,253,-397,233,-378,220,-387,205,-394,188,-397,178,-402,148,-408,122]]},{"n":"العكيشية","c":[418,1746],"r":[[-212,567,-219,601,-221,619,-220,639,-215,671,-196,790,-194,805,-189,824,-154,946,-117,1071,-81,1197,-72,1232,-58,1279,-48,1311,-39,1350,-4,1527,0,1547,4,1582,5,1608,2,1706,0,1795,-4,1912,-5,1912,-7,1999,0,2027,6,2043,35,2120,55,2171,101,2291,116,2325,134,2357,150,2381,172,2411,189,2430,256,2501,271,2516,279,2523,303,2539,330,2551,354,2557,373,2560,401,2560,422,2558,448,2551,462,2546,478,2538,492,2528,510,2514,522,2502,531,2491,565,2443,577,2428,590,2416,604,2404,624,2392,637,2385,657,2377,675,2373,705,2369,729,2364,747,2356,763,2345,772,2338,783,2326,795,2307,801,2294,806,2277,808,2258,808,2246,806,2228,803,2218,780,2142,771,2112,768,2095,767,2075,769,2063,774,2049,782,2032,801,2006,806,1997,811,1984,815,1966,826,1869,828,1851,835,1776,839,1756,843,1739,849,1721,858,1701,867,1686,876,1673,887,1658,868,1623,815,1547,732,1436,680,1371,624,1312,565,1266,533,1240,527,1229,523,1233,514,1224,513,1220,504,1223,499,1209,502,1208,497,1192,492,1188,459,1130,479,1106,478,1067,470,1060,464,1062,462,1039,452,1039,451,1029,447,1029,446,1017,436,1017,435,998,432,999,425,985,382,1005,371,1011,305,835,332,831,326,818,307,797,280,766,260,737,251,741,227,766,219,773,181,800,171,806,158,812,134,813,94,836,91,827,68,829,67,822,59,823,37,812,-2,799,-55,778,-59,773,-66,771,-99,731,-104,719,-107,706,-111,665,-111,651,-110,642,-98,586,-120,582,-123,579,-129,581,-134,567,-172,567,-196,569]]},{"n":"ولي العهد","c":[-668,1209],"r":[[-209,519,-238,487,-255,475,-271,467,-282,463,-302,460,-326,461,-384,467,-411,469,-417,471,-451,491,-484,516,-490,516,-544,511,-553,513,-581,528,-699,568,-814,576,-888,575,-909,578,-962,589,-977,595,-985,602,-1014,633,-1050,698,-1076,776,-1080,782,-1086,786,-1105,791,-1140,806,-1163,811,-1195,811,-1213,810,-1234,811,-1252,813,-1276,818,-1294,822,-1367,844,-1421,860,-1508,886,-1519,890,-1534,893,-1557,896,-1571,895,-1598,891,-1669,874,-1702,867,-1719,865,-1732,866,-1746,871,-1767,883,-1809,921,-1800,933,-1794,941,-1777,967,-1759,996,-1744,1027,-1731,1055,-1720,1080,-1707,1120,-1697,1153,-1691,1173,-1687,1188,-1678,1207,-1671,1222,-1661,1239,-1644,1262,-1631,1277,-1610,1295,-1597,1304,-1583,1313,-1558,1326,-1536,1334,-1520,1338,-1474,1347,-1454,1353,-1427,1364,-1406,1376,-1377,1395,-1221,1506,-1191,1526,-1160,1544,-1131,1560,-1115,1570,-1087,1589,-1069,1603,-1043,1626,-1025,1644,-1002,1671,-955,1731,-936,1756,-915,1780,-890,1806,-866,1834,-808,1907,-789,1926,-772,1940,-763,1946,-748,1954,-735,1959,-713,1966,-687,1971,-669,1971,-640,1969,-630,1966,-536,1948,-520,1945,-492,1937,-475,1931,-441,1917,-429,1912,-361,1878,-276,1836,-256,1826,-186,1792,-177,1789,-163,1785,-147,1783,-129,1786,-111,1793,-98,1800,-79,1814,-74,1807,-61,1800,-38,1794,0,1795,2,1706,5,1608,4,1582,0,1547,-4,1527,-39,1350,-48,1311,-58,1279,-72,1232,-81,1197,-117,1071,-154,946,-189,824,-194,805,-196,790,-215,671,-220,639,-221,619,-219,601,-212,567,-206,529]]},{"n":"الاندلس","c":[16,-244],"r":[[79,-214,78,-218,73,-220,76,-236,78,-256,72,-270,68,-292,47,-333,44,-350,41,-355,34,-352,31,-361,31,-369,42,-405,45,-411,58,-426,65,-440,72,-456,73,-461,71,-487,65,-490,69,-541,68,-548,61,-551,53,-549,46,-540,43,-512,35,-495,1,-443,-3,-440,0,-433,2,-418,2,-411,-7,-394,-22,-333,-29,-311,-33,-291,-44,-255,-52,-226,-61,-219,-62,-216,-64,-203,-71,-183,-75,-166,-48,-160,-36,-156,-21,-148,-2,-141,13,-134,14,-146,18,-155,25,-166,29,-178,33,-180,42,-180,54,-184,62,-189,75,-206]]},{"n":"ريع زاخر","c":[98,-378],"r":[[133,-179,135,-187,128,-215,129,-227,126,-231,118,-234,115,-238,117,-248,124,-245,135,-246,135,-256,138,-263,137,-273,145,-286,139,-295,143,-306,143,-314,149,-326,155,-327,163,-336,171,-337,177,-340,168,-355,161,-371,157,-379,154,-411,147,-448,149,-461,156,-476,157,-493,155,-530,153,-541,146,-547,132,-549,98,-542,89,-541,76,-544,68,-548,69,-541,65,-490,71,-487,73,-461,72,-456,65,-440,58,-426,45,-411,42,-405,31,-369,31,-361,34,-352,41,-355,44,-350,47,-333,68,-292,72,-270,78,-256,76,-236,73,-220,78,-218,79,-214,89,-209,88,-204,89,-192,93,-193,110,-190,115,-188,121,-180]]},{"n":"التنعيم","c":[-116,-691],"r":[[68,-548,76,-544,79,-555,77,-563,48,-974,34,-976,6,-975,-7,-973,-26,-967,-48,-955,-97,-930,-103,-922,-110,-918,-148,-930,-161,-936,-195,-958,-211,-967,-226,-971,-236,-970,-263,-963,-282,-957,-298,-949,-308,-940,-324,-920,-318,-853,-316,-824,-310,-759,-311,-759,-305,-704,-301,-660,-294,-620,-272,-498,-269,-487,-264,-474,-260,-467,-250,-455,-239,-447,-222,-439,-211,-431,-198,-417,-182,-397,-179,-391,-175,-394,-167,-388,-155,-391,-149,-395,-146,-409,-141,-414,-126,-415,-113,-410,-98,-400,-82,-382,-66,-404,-57,-410,-13,-433,-3,-440,1,-443,35,-495,43,-512,46,-540,53,-549,61,-551]]},{"n":"الزاهر","c":[-276,-245],"r":[[-205,-185,-179,-187,-155,-191,-162,-233,-163,-255,-165,-288,-175,-285,-179,-274,-185,-276,-190,-270,-200,-281,-208,-281,-213,-277,-231,-289,-250,-317,-268,-331,-276,-343,-317,-316,-319,-320,-344,-291,-359,-276,-373,-263,-369,-252,-364,-250,-364,-241,-368,-233,-372,-231,-371,-215,-382,-213,-381,-199,-385,-193,-386,-177,-338,-167,-338,-172,-317,-174,-249,-177,-236,-178]]},{"n":"شعب عامر وشعب علي","c":[50,-40],"r":[[67,-64,54,-76,39,-84,21,-89,20,-83,20,-66,22,-56,22,-43,19,-33,12,-26,14,-1,21,-11,26,-14,34,-15,39,-9,49,-6,61,-1,80,-4,84,-12,95,-13,88,-28,72,-59]]},{"n":"اجياد","c":[48,35],"r":[[95,-13,84,-12,80,-4,61,-1,49,-6,39,-9,34,-15,26,-14,21,-11,14,-1,14,8,-2,20,-7,20,5,23,16,52,17,57,13,72,17,95,24,105,45,90,53,82,63,75,80,55,88,42,98,38,101,23,100,1,101,-1,97,-6]]},{"n":"الحمراء وام الجود","c":[-1571,310],"r":[[-432,18,-435,5,-445,-34,-443,-37,-438,-67,-439,-67,-438,-87,-441,-88,-445,-141,-449,-148,-459,-155,-463,-151,-474,-151,-487,-141,-498,-141,-498,-151,-501,-153,-515,-147,-524,-147,-530,-152,-532,-165,-584,-172,-594,-172,-606,-164,-631,-139,-644,-130,-651,-126,-696,-111,-702,-109,-714,-100,-734,-82,-746,-77,-766,-75,-779,-74,-827,-76,-869,-77,-920,-71,-927,-70,-946,-61,-990,-31,-1002,-24,-1010,-20,-1065,-3,-1088,4,-1180,36,-1222,50,-1291,76,-1302,79,-1321,82,-1337,80,-1346,78,-1364,71,-1379,64,-1422,45,-1440,35,-1534,-19,-1561,-34,-1577,-42,-1731,-115,-1746,-122,-1781,-135,-1797,-143,-1814,-153,-1835,-169,-1853,-187,-1867,-202,-1921,-265,-1943,-242,-1960,-221,-1968,-208,-1976,-192,-1982,-180,-1988,-164,-1995,-138,-1999,-112,-2001,-81,-2008,35,-2008,56,-2005,77,-2000,102,-1988,128,-1886,316,-1878,333,-1871,351,-1866,374,-1864,400,-1865,417,-1868,444,-1895,576,-1899,600,-1903,625,-1905,659,-1905,677,-1902,704,-1846,703,-1743,700,-1676,698,-1647,695,-1635,692,-1618,686,-1602,679,-1590,672,-1549,645,-1457,583,-1407,549,-1374,529,-1268,468,-1219,440,-1197,424,-1179,409,-1167,396,-1155,381,-1140,360,-1056,243,-1043,225,-1000,166,-975,132,-960,117,-950,111,-935,104,-921,101,-905,100,-876,102,-844,105,-798,109,-772,111,-747,108,-666,90,-638,85,-560,83,-547,82,-526,77,-508,70,-485,57]]},{"n":"النزهة","c":[-380,-103],"r":[[-333,-23,-343,-38,-344,-48,-336,-47,-334,-60,-322,-60,-305,-72,-301,-82,-294,-91,-288,-90,-287,-80,-281,-76,-251,-108,-270,-126,-279,-133,-317,-159,-322,-163,-338,-167,-386,-177,-405,-181,-414,-181,-472,-178,-481,-177,-518,-167,-532,-165,-530,-152,-524,-147,-515,-147,-501,-153,-498,-151,-498,-141,-487,-141,-474,-151,-463,-151,-459,-155,-449,-148,-445,-141,-441,-88,-438,-87,-439,-67,-438,-67,-443,-37,-445,-34,-435,5,-432,18,-393,-10,-379,-18,-362,-22,-352,-23]]},{"n":"العتيبية","c":[-83,-295],"r":[[-155,-191,-143,-192,-134,-189,-118,-176,-75,-166,-71,-183,-64,-203,-62,-216,-61,-219,-52,-226,-44,-255,-33,-291,-29,-311,-22,-333,-7,-394,2,-411,2,-418,0,-433,-3,-440,-13,-433,-57,-410,-66,-404,-82,-382,-102,-366,-113,-353,-136,-298,-149,-274,-163,-255,-162,-233]]},{"n":"الروابي","c":[64,155],"r":[[101,-1,100,1,101,23,98,38,88,42,80,55,63,75,53,82,45,90,24,105,17,95,7,98,3,103,-2,111,2,123,4,159,-2,174,0,179,11,214,18,228,37,219,42,223,47,231,51,245,54,247,75,238,80,235,93,223,101,214,114,194,119,180,127,150,132,137,137,121,143,95,146,96,154,89,155,79,152,61,147,54,146,48,148,35,141,24,143,17,147,13,149,5]]},{"n":"العمرة الجديدة","c":[-198,-1431],"r":[[48,-974,80,-970,101,-966,121,-961,155,-952,155,-965,154,-985,145,-1003,135,-1016,108,-1046,75,-1083,62,-1093,51,-1106,46,-1116,43,-1287,110,-1391,205,-1447,247,-1469,280,-1505,273,-1504,265,-1505,255,-1511,240,-1522,233,-1525,217,-1524,211,-1527,198,-1543,190,-1549,160,-1562,144,-1572,131,-1576,127,-1580,115,-1596,113,-1604,112,-1659,109,-1677,102,-1693,96,-1702,80,-1720,60,-1736,48,-1752,21,-1788,13,-1797,-2,-1810,-13,-1820,-39,-1840,-74,-1860,-79,-1862,-87,-1861,-99,-1852,-103,-1851,-134,-1864,-141,-1864,-165,-1850,-168,-1847,-172,-1836,-181,-1826,-182,-1811,-185,-1805,-183,-1788,-197,-1751,-206,-1742,-214,-1742,-245,-1754,-252,-1758,-290,-1784,-298,-1789,-313,-1791,-327,-1791,-336,-1786,-343,-1780,-360,-1755,-378,-1723,-398,-1697,-401,-1680,-405,-1672,-410,-1665,-453,-1638,-459,-1634,-483,-1609,-503,-1595,-515,-1580,-524,-1555,-529,-1541,-548,-1517,-532,-1505,-524,-1497,-515,-1484,-510,-1474,-505,-1457,-503,-1449,-475,-1323,-473,-1313,-458,-1260,-446,-1214,-437,-1170,-430,-1150,-422,-1131,-412,-1116,-344,-1010,-340,-1002,-332,-985,-330,-974,-328,-952,-325,-928,-324,-920,-308,-940,-298,-949,-282,-957,-263,-963,-236,-970,-226,-971,-211,-967,-195,-958,-161,-936,-148,-930,-110,-918,-103,-922,-97,-930,-48,-955,-26,-967,-7,-973,6,-975,34,-976]]},{"n":"السلامة","c":[-1323,-304],"r":[[-319,-320,-323,-328,-330,-330,-340,-345,-364,-356,-359,-365,-387,-379,-397,-386,-419,-393,-438,-402,-452,-417,-467,-421,-468,-441,-466,-448,-457,-462,-469,-460,-472,-478,-497,-474,-525,-448,-536,-443,-548,-442,-575,-449,-598,-460,-603,-461,-612,-460,-621,-456,-627,-452,-633,-442,-640,-439,-647,-441,-720,-462,-754,-463,-766,-465,-776,-468,-786,-473,-815,-492,-842,-516,-866,-533,-874,-543,-891,-568,-899,-586,-911,-600,-921,-608,-931,-613,-952,-617,-962,-618,-987,-613,-1012,-604,-1028,-597,-1035,-595,-1049,-594,-1076,-595,-1090,-596,-1128,-605,-1140,-609,-1174,-634,-1222,-671,-1267,-770,-1279,-866,-1282,-928,-1303,-943,-1311,-947,-1327,-951,-1339,-950,-1354,-943,-1359,-939,-1402,-901,-1624,-734,-1654,-711,-1673,-718,-1773,-620,-1839,-555,-1876,-574,-1910,-590,-1935,-599,-1941,-573,-1947,-552,-1959,-523,-1964,-514,-1975,-501,-1989,-490,-1992,-476,-2001,-466,-2025,-445,-2028,-438,-2042,-421,-2065,-397,-2083,-380,-2084,-372,-2068,-363,-2060,-345,-2054,-332,-2053,-325,-2055,-313,-2054,-305,-2003,-311,-1987,-312,-1972,-309,-1961,-305,-1947,-293,-1921,-265,-1867,-202,-1853,-187,-1835,-169,-1814,-153,-1797,-143,-1781,-135,-1746,-122,-1731,-115,-1577,-42,-1561,-34,-1534,-19,-1440,35,-1422,45,-1379,64,-1364,71,-1346,78,-1337,80,-1321,82,-1302,79,-1291,76,-1222,50,-1180,36,-1088,4,-1065,-3,-1010,-20,-1002,-24,-990,-31,-946,-61,-927,-70,-920,-71,-869,-77,-827,-76,-779,-74,-766,-75,-746,-77,-734,-82,-714,-100,-702,-109,-696,-111,-651,-126,-644,-130,-631,-139,-606,-164,-594,-172,-584,-172,-532,-165,-518,-167,-481,-177,-472,-178,-414,-181,-405,-181,-386,-177,-385,-193,-381,-199,-382,-213,-371,-215,-372,-231,-368,-233,-364,-241,-364,-250,-369,-252,-373,-263,-359,-276,-344,-291]]},{"n":"البحيرات","c":[-658,-729],"r":[[-324,-920,-325,-928,-334,-927,-345,-919,-382,-909,-432,-896,-435,-916,-456,-910,-460,-917,-476,-937,-485,-942,-507,-957,-531,-966,-551,-979,-554,-977,-604,-1001,-648,-1014,-676,-1016,-694,-1012,-719,-1001,-897,-947,-921,-939,-955,-921,-1042,-851,-1085,-795,-1119,-732,-1174,-634,-1140,-609,-1128,-605,-1090,-596,-1076,-595,-1049,-594,-1035,-595,-1028,-597,-1012,-604,-987,-613,-962,-618,-952,-617,-931,-613,-921,-608,-911,-600,-899,-586,-891,-568,-874,-543,-866,-533,-842,-516,-815,-492,-786,-473,-776,-468,-766,-465,-754,-463,-720,-462,-647,-441,-640,-439,-633,-442,-627,-452,-621,-456,-612,-460,-603,-461,-598,-460,-575,-449,-548,-442,-536,-443,-525,-448,-497,-474,-472,-478,-469,-460,-457,-462,-466,-448,-468,-441,-467,-421,-452,-417,-438,-402,-419,-393,-397,-386,-387,-379,-359,-365,-364,-356,-340,-345,-330,-330,-323,-328,-319,-320,-317,-316,-276,-343,-266,-352,-249,-379,-244,-397,-224,-409,-220,-401,-212,-400,-209,-393,-203,-395,-198,-388,-190,-383,-187,-384,-179,-391,-182,-397,-198,-417,-211,-431,-222,-439,-239,-447,-250,-455,-260,-467,-264,-474,-269,-487,-272,-498,-294,-620,-301,-660,-305,-704,-311,-759,-310,-759,-316,-824,-318,-853]]},{"n":"النوارية","c":[-847,-1225],"r":[[-548,-1517,-573,-1536,-585,-1546,-598,-1560,-606,-1571,-622,-1595,-630,-1607,-642,-1620,-659,-1616,-851,-1580,-926,-1489,-953,-1473,-1050,-1412,-1149,-1301,-1187,-1254,-1251,-1164,-1288,-1039,-1282,-928,-1279,-866,-1267,-770,-1222,-671,-1174,-634,-1119,-732,-1085,-795,-1042,-851,-955,-921,-921,-939,-897,-947,-719,-1001,-694,-1012,-676,-1016,-648,-1014,-604,-1001,-554,-977,-551,-979,-531,-966,-507,-957,-485,-942,-476,-937,-460,-917,-456,-910,-435,-916,-432,-896,-382,-909,-345,-919,-334,-927,-325,-928,-328,-952,-330,-974,-332,-985,-340,-1002,-344,-1010,-412,-1116,-422,-1131,-430,-1150,-437,-1170,-446,-1214,-458,-1260,-473,-1313,-475,-1323,-503,-1449,-505,-1457,-510,-1474,-515,-1484,-524,-1497,-532,-1505]]},{"n":"الشهداء","c":[-196,-332],"r":[[-179,-391,-187,-384,-190,-383,-198,-388,-203,-395,-209,-393,-212,-400,-220,-401,-224,-409,-244,-397,-249,-379,-266,-352,-276,-343,-268,-331,-250,-317,-231,-289,-213,-277,-208,-281,-200,-281,-190,-270,-185,-276,-179,-274,-175,-285,-165,-288,-163,-255,-149,-274,-136,-298,-113,-353,-102,-366,-82,-382,-98,-400,-113,-410,-126,-415,-141,-414,-146,-409,-149,-395,-155,-391,-167,-388,-175,-394]]},{"n":"وادي جليل","c":[184,-768],"r":[[197,-297,209,-297,210,-301,219,-298,222,-288,229,-287,231,-306,243,-329,249,-331,246,-347,251,-370,258,-383,265,-365,274,-365,270,-379,287,-384,288,-383,303,-391,313,-395,319,-383,326,-382,326,-391,324,-398,334,-400,338,-404,346,-407,355,-397,369,-403,368,-412,373,-418,371,-423,393,-423,418,-428,438,-431,454,-437,470,-450,491,-464,495,-469,505,-462,508,-464,500,-478,517,-488,529,-501,535,-486,548,-492,545,-499,568,-507,564,-514,579,-521,590,-529,598,-531,589,-549,581,-561,569,-575,524,-558,519,-553,509,-526,505,-515,500,-512,465,-506,447,-506,441,-509,436,-520,429,-525,397,-533,391,-532,382,-525,369,-519,357,-519,345,-523,323,-538,317,-539,297,-536,284,-536,261,-549,256,-556,251,-595,245,-611,244,-622,252,-643,266,-662,274,-678,311,-709,319,-719,343,-755,344,-764,341,-773,320,-796,294,-831,241,-885,155,-927,155,-952,121,-961,101,-966,80,-970,48,-974,77,-563,79,-555,76,-544,89,-541,98,-542,132,-549,146,-547,153,-541,155,-530,157,-493,156,-476,149,-461,147,-448,154,-411,157,-379,161,-371,168,-355,177,-340,189,-319]]},{"n":"العسيلة","c":[405,-1009],"r":[[642,-387,653,-392,663,-399,672,-409,706,-446,730,-480,743,-497,757,-511,771,-522,787,-533,801,-540,779,-601,747,-699,615,-1000,539,-1233,458,-1224,403,-1229,351,-1236,276,-1284,250,-1339,247,-1399,247,-1469,205,-1447,110,-1391,43,-1287,46,-1116,51,-1106,62,-1093,75,-1083,108,-1046,135,-1016,145,-1003,154,-985,155,-965,155,-952,155,-927,241,-885,294,-831,320,-796,341,-773,344,-764,343,-755,319,-719,311,-709,274,-678,266,-662,252,-643,244,-622,245,-611,251,-595,256,-556,261,-549,284,-536,297,-536,317,-539,323,-538,345,-523,357,-519,369,-519,382,-525,391,-532,397,-533,429,-525,436,-520,441,-509,447,-506,465,-506,500,-512,505,-515,509,-526,519,-553,524,-558,569,-575,581,-561,589,-549,598,-531,621,-442,631,-410]]},{"n":"جعرانة","c":[1277,-1204],"r":[[1268,-842,1282,-869,1301,-893,1324,-935,1332,-956,1339,-983,1342,-1010,1392,-998,1395,-1037,1413,-1076,1424,-1104,1422,-1116,1410,-1122,1432,-1155,1461,-1194,1373,-1302,1324,-1362,1331,-1401,1337,-1405,1336,-1436,1336,-1443,1336,-1480,1337,-1496,1333,-1500,1317,-1505,1300,-1504,1280,-1512,1278,-1506,1261,-1501,1240,-1490,1222,-1484,1191,-1528,1181,-1512,1173,-1500,1169,-1486,1167,-1470,1174,-1456,1125,-1439,1114,-1430,1103,-1415,1100,-1407,1094,-1411,1085,-1420,1078,-1422,1071,-1426,1059,-1436,1052,-1452,1031,-1442,1022,-1440,1026,-1429,1033,-1407,1035,-1405,1051,-1403,1072,-1408,1077,-1405,1085,-1391,1087,-1371,1091,-1347,1085,-1336,1079,-1331,1083,-1327,1081,-1322,1075,-1320,1066,-1321,1059,-1319,1059,-1309,1061,-1297,1067,-1289,1057,-1280,1056,-1267,1069,-1258,1075,-1256,1082,-1252,1090,-1233,1097,-1223,1115,-1212,1133,-1220,1138,-1221,1170,-1087,1173,-1077,1182,-1054]]},{"n":"البيعة","c":[1758,-339],"r":[[1658,-265,1656,-258,1655,-257,1714,-251,1717,-262,1731,-266,1767,-272,1783,-276,1798,-291,1800,-290,1805,-277,1815,-270,1817,-275,1825,-276,1830,-272,1833,-268,1841,-265,1851,-259,1857,-258,1866,-247,1872,-232,1883,-223,1907,-220,1917,-219,1937,-209,1953,-210,1947,-222,1977,-236,1978,-248,1978,-265,1995,-263,2003,-266,2016,-261,2033,-259,2041,-254,2044,-257,2077,-251,2077,-248,2085,-248,2097,-243,2109,-244,2116,-238,2131,-238,2140,-237,2150,-240,2143,-258,2129,-286,2109,-284,2113,-307,2088,-313,2065,-312,2051,-313,2034,-319,2025,-324,2008,-332,1985,-331,1969,-336,1957,-338,1930,-351,1929,-366,1908,-380,1901,-379,1878,-394,1865,-398,1866,-391,1863,-386,1857,-383,1846,-384,1839,-388,1804,-404,1801,-397,1801,-389,1745,-414,1739,-400,1734,-402,1741,-416,1734,-419,1745,-430,1731,-442,1736,-447,1747,-455,1760,-456,1788,-461,1799,-462,1799,-466,1802,-478,1809,-483,1808,-492,1812,-511,1813,-534,1812,-559,1795,-551,1771,-542,1747,-541,1718,-536,1696,-532,1690,-529,1666,-526,1640,-510,1631,-505,1620,-502,1642,-396,1655,-340,1661,-316,1663,-303,1663,-284]]},{"n":"المغمس","c":[1521,-315],"r":[[1463,-519,1435,-439,1419,-394,1362,-238,1342,-191,1368,-175,1370,-176,1384,-178,1402,-183,1415,-162,1428,-145,1454,-158,1458,-150,1485,-155,1486,-158,1584,-133,1591,-158,1599,-176,1648,-243,1656,-258,1658,-265,1663,-284,1663,-303,1661,-316,1655,-340,1642,-396,1620,-502,1618,-514,1543,-497,1527,-499,1469,-520]]},{"n":"التروية","c":[1288,-532],"r":[[1174,-643,1177,-625,1209,-559,1247,-487,1249,-486,1261,-455,1300,-472,1329,-405,1408,-440,1417,-442,1429,-442,1435,-439,1463,-519,1457,-518,1403,-538,1363,-555,1329,-570,1321,-577,1315,-587,1310,-603,1307,-613,1305,-638,1308,-642,1310,-652,1283,-654,1267,-654]]},{"n":"السلام","c":[1214,-413],"r":[[1157,-329,1329,-405,1300,-472,1261,-455,1249,-486,1247,-487,1107,-426]]},{"n":"الكوثر","c":[1310,-310],"r":[[1342,-191,1362,-238,1419,-394,1435,-439,1429,-442,1417,-442,1408,-440,1329,-405,1157,-329,1181,-293,1187,-286,1199,-278,1280,-229]]},{"n":"السليمانية","c":[60,-96],"r":[[67,-64,39,-84,5,-90,17,-131,33,-125,44,-127,61,-119,68,-120,79,-115,80,-109,85,-110,90,-99,108,-107,112,-99,109,-91,113,-68,99,-71,96,-67]]}],"o":[39.8262,21.4225,0.93091246]}</script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmt = n => new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(+n || 0);
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const TODAY = iso(new Date());
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return iso(new Date(y, m - 1, d + n)); };
+const D = n => addDays(TODAY, n);
+const L = x => '\u2066' + String(x).replace(/-/g, '\u2011') + '\u2069'; // isolate dates and percentages inside Arabic text; non-breaking hyphens keep dates on one line
+const latin = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const norm = s => latin(String(s ?? '')).normalize('NFKC').replace(/[ً-ٰٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
+const normHead = s => norm(String(s ?? '').replace(/\(.*?\)|\*/g, ''));
+const small = v => v > 0 && v < 3 ? 'أقل من 3' : fmt(v);
+
+/* ---------- map geometry (Makkah districts, pre-projected) ---------- */
+const GEO = JSON.parse($('#geo').textContent);
+const DNAMES = GEO.d.map(d => d.n).sort((a, b) => a.localeCompare(b, 'ar'));
+const DKEY = new Map(GEO.d.map((d, i) => [norm(d.n), i]));
+const findDistrict = v => { const k = norm(String(v ?? '').replace(/^\s*حي\s+/, '')); return DKEY.has(k) ? GEO.d[DKEY.get(k)].n : null; };
+GEO.d.forEach(d => {
+  d.path = d.r.map(r => { let s = 'M' + r[0] + ' ' + r[1]; for (let i = 2; i < r.length; i += 2) s += 'L' + r[i] + ' ' + r[i + 1]; return s + 'Z'; }).join('');
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const r of d.r) for (let i = 0; i < r.length; i += 2){ x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
+  d.box = [x0, y0, x1, y1];
+});
+{ // faint district lines behind the glass header and rail
+  const b = GEO.d.reduce((a, d) => [Math.min(a[0], d.box[0]), Math.min(a[1], d.box[1]), Math.max(a[2], d.box[2]), Math.max(a[3], d.box[3])], [Infinity, Infinity, -Infinity, -Infinity]);
+  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, w = (b[2] - b[0]) * .62, h = (b[3] - b[1]) * .62;
+  const t = $('#trace'); t.setAttribute('viewBox', [cx - w / 2, cy - h / 2, w, h].map(v => v.toFixed(0)).join(' '));
+  t.innerHTML = GEO.d.map(d => '<path d="' + d.path + '"></path>').join('');
+}
+/* precise locations: map units are 1e-4 degree, origin at the Haram */
+const [LNG0, LAT0, KX] = GEO.o;
+const toXY = (lat, lng) => [(lng - LNG0) * KX * 1e4, (LAT0 - lat) * 1e4];
+const toLL = (x, y) => [LAT0 - y / 1e4, LNG0 + x / (KX * 1e4)];
+const BOUNDS = (() => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const d of GEO.d){ x0 = Math.min(x0, d.box[0]); y0 = Math.min(y0, d.box[1]); x1 = Math.max(x1, d.box[2]); y1 = Math.max(y1, d.box[3]); } const a = toLL(x0, y1), b = toLL(x1, y0); return {lat0: a[0] - .02, lng0: a[1] - .02, lat1: b[0] + .02, lng1: b[1] + .02}; })();
+const fmtLoc = (lat, lng) => lat.toFixed(5) + ', ' + lng.toFixed(5);
+function parseLoc(v){
+  const s = latin(String(v ?? '')).replace(/\u066B/g, '.').trim();
+  if (!s) return {ok: 1, v: ''};
+  if (/goo\.gl|maps\.app/i.test(s)) return {ok: 0, msg: 'الرابط المختصر لا يحوي الإحداثيات. افتح المكان في خرائط Google وانسخ الإحداثيات أو الرابط الكامل'};
+  const m = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/) || s.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/) || s.match(/[?&](?:q|query|ll|destination|center)=(-?\d+(?:\.\d+)?)(?:,|%2C)\s*(-?\d+(?:\.\d+)?)/i) || s.match(/^(-?\d+(?:\.\d+)?)\s*[,،]?\s+(-?\d+(?:\.\d+)?)$|^(-?\d+(?:\.\d+)?)\s*[,،]\s*(-?\d+(?:\.\d+)?)$/);
+  if (!m) return {ok: 0, msg: 'اكتب الإحداثيات مثل 21.4225, 39.8262 أو الصق رابط خرائط Google الكامل'};
+  let lat = +(m[1] ?? m[3]), lng = +(m[2] ?? m[4]);
+  if (lat > lng){ const t = lat; lat = lng; lng = t; }
+  if (lat < BOUNDS.lat0 || lat > BOUNDS.lat1 || lng < BOUNDS.lng0 || lng > BOUNDS.lng1) return {ok: 0, msg: 'الموقع خارج حدود مكة المكرمة على الخريطة'};
+  return {ok: 1, v: fmtLoc(lat, lng)};
+}
+const locXY = s => { if (!s) return null; const [a, b] = String(s).split(',').map(Number); return Number.isFinite(a) && Number.isFinite(b) ? toXY(a, b) : null; };
+function districtAt(x, y){
+  for (const d of GEO.d){
+    const b = d.box; if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
+    let inside = false;
+    for (const r of d.r) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2){ const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; }
+    if (inside) return d.n;
+  }
+  return null;
+}
+const gmaps = (loc, q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc ? loc.replace(/\s/g, '') : q);
+const gsearch = n => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(n).replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim() + ' مكة المكرمة');
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>';
+function locNear(n, dx, dy){ const d = GEO.d[DKEY.get(norm(n))]; const [lat, lng] = toLL(d.c[0] + dx, d.c[1] + dy); return fmtLoc(lat, lng); }
+
+/* ---------- schema: one definition drives forms, tables and Excel ---------- */
+const GOALS = ['وظيفة', 'دخل مرن', 'تهيئة'], FOLLOW = ['مستمر', 'توقف'];
+const CATS = [['حرف يدوية', 'يدوية'], ['صيانة وتقنية ميدانية', 'صيانة'], ['التصنيع الرقمي', 'تصنيع رقمي'], ['مهارات رقمية ومكتبية', 'رقمية ومكتبية'], ['غذاء وضيافة', 'غذاء وضيافة'], ['خدمات ورعاية', 'خدمات ورعاية'], ['نقل ولوجستيات', 'نقل ولوجستيات']];
+const CATN = CATS.map(c => c[0]), CRAFT_GOALS = ['وظيفة', 'دخل مرن', 'كلاهما'];
+const DEFAULT_CRAFTS = [
+  ['خياطة وتفصيل', 0, 1, 'طلب صغير عند مشغل قائم قبل شراء ماكينة'], ['تعديل الملابس وإصلاحها', 0, 1, 'تسعير إصلاح بسيط وتنفيذه تجريبيًا'], ['تطريز وخياطة يدوية', 0, 1, ''], ['نجارة', 0, 2, 'تدريب في ورشة قائمة على قطعة واحدة'], ['تنجيد وتجديد الأثاث', 0, 1, 'تجديد قطعة واحدة وتسعيرها وعرضها'],
+  ['صناعة الإكسسوارات والمشغولات اليدوية', 0, 1, ''], ['صناعة العطور والبخور', 0, 1, ''], ['صناعة الصابون والشموع', 0, 1, ''], ['تغليف الهدايا وتنسيق الزهور', 0, 1, ''], ['الحرف التراثية (السدو والخوص)', 0, 1, ''],
+  ['صيانة السيارات (ميكانيكا)', 1, 0, 'تدريب عملي في ورشة شريكة تحت إشراف'], ['كهرباء السيارات', 1, 0, ''], ['سمكرة ودهان السيارات', 1, 0, ''], ['صيانة الجوالات', 1, 2, 'تشخيص عطل على جهاز تدريبي بلا بيانات عملاء'], ['صيانة الأجهزة المنزلية', 1, 2, ''],
+  ['التكييف والتبريد', 1, 0, 'تجربة صيانة بإشراف فني'], ['الكهرباء المنزلية', 1, 2, ''], ['السباكة', 1, 2, ''], ['اللحام والحدادة', 1, 0, ''], ['تركيب كاميرات المراقبة والشبكات', 1, 2, ''], ['تركيب وصيانة الألواح الشمسية', 1, 0, ''],
+  ['الطباعة ثلاثية الأبعاد', 2, 1, 'تصميم نموذج وطباعته لدى معمل شريك قبل شراء طابعة'], ['القص والحفر بالليزر', 2, 1, ''], ['الطباعة على الملابس والهدايا', 2, 1, 'طلب تجريبي عند مزوّد قائم قبل شراء مكبس'], ['تصميم وتنفيذ اللوحات الإعلانية', 2, 2, ''],
+  ['تحليل البيانات', 3, 0, 'تحليل ملف حقيقي مبسّط وإعداد لوحة بيانات'], ['إكسل والمهارات المكتبية', 3, 0, 'إعداد تقرير مبيعات تجريبي'], ['إدخال البيانات والأرشفة', 3, 0, ''], ['التصميم الجرافيكي', 3, 2, ''], ['التسويق الرقمي وإدارة الحسابات', 3, 2, ''],
+  ['تصميم المواقع والبرمجة', 3, 2, ''], ['الدعم الفني للحاسب', 3, 0, 'إعداد جهاز وحل عطل تجريبي'], ['التجارة الإلكترونية وإدارة المتاجر', 3, 1, 'إدارة منتجات وطلبات تجريبية بلا شراء مخزون'], ['التصوير والمونتاج', 3, 2, ''], ['خدمة العملاء ومراكز الاتصال', 3, 0, 'محاكاة طلب ومرتجع وردّ على عميل'], ['الترجمة', 3, 2, ''],
+  ['الإنتاج الغذائي المنزلي', 4, 1, 'حساب تكلفة منتج واحد والتحقق من متطلبات البيع'], ['الحلويات والمخبوزات', 4, 1, ''], ['إعداد القهوة (باريستا)', 4, 0, ''], ['الضيافة الفندقية وخدمة ضيوف الرحمن', 4, 0, 'تدريب ميداني في فندق شريك موسم العمرة'], ['تنظيم المناسبات', 4, 1, ''],
+  ['رعاية الأطفال', 5, 2, 'التحقق من الشروط والإحالة إلى تدريب معتمد'], ['رعاية كبار السن', 5, 0, ''], ['التجميل والعناية الشخصية', 5, 1, ''], ['الحلاقة الرجالية', 5, 2, ''], ['تنسيق الحدائق والزراعة المنزلية', 5, 2, ''],
+  ['المستودعات وإدارة المخزون', 6, 0, 'تمرين استلام وجرد، ثم مقابلة عند توفر شريك'], ['التوصيل والقيادة', 6, 2, ''], ['الأمن والحراسة', 6, 0, '']];
+const SCHEMA = {
+  crafts: {sheet: 'الحرف', pre: 'C', one: 'حرفة', fields: [
+    {k: 'id', l: 'كود الحرفة', t: 'id'},
+    {k: 'name', l: 'اسم الحرفة', t: 'text', req: 1, max: 60},
+    {k: 'cat', l: 'الفئة', t: 'select', req: 1, opts: CATN},
+    {k: 'goal', l: 'تقود عادة إلى', t: 'select', req: 1, opts: CRAFT_GOALS},
+    {k: 'note', l: 'أول خطوة مقترحة', t: 'text', max: 160}]},
+  people: {sheet: 'المستفيدون', pre: 'B', one: 'مستفيد', fields: [
+    {k: 'id', l: 'كود المستفيد', t: 'id'},
+    {k: 'name', l: 'الاسم', t: 'text', req: 1, max: 60},
+    {k: 'gender', l: 'الجنس', t: 'select', opts: ['أنثى', 'ذكر']},
+    {k: 'age', l: 'العمر', t: 'number', min: 15, max: 90},
+    {k: 'district', l: 'الحي', t: 'district', req: 1},
+    {k: 'family', l: 'عدد أفراد الأسرة', t: 'number', req: 1, min: 1, max: 25},
+    {k: 'income', l: 'دخل الأسرة الشهري (ريال)', t: 'number', req: 1, min: 0, max: 100000},
+    {k: 'edu', l: 'المؤهل', t: 'select', opts: ['ابتدائي', 'متوسط', 'ثانوي', 'دبلوم', 'جامعي']},
+    {k: 'goal', l: 'الهدف', t: 'select', opts: GOALS},
+    {k: 'craft', l: 'الحرفة المطلوبة', t: 'craft'},
+    {k: 'craft2', l: 'حرفة ثانية (اختياري)', t: 'craft'},
+    {k: 'barrier', l: 'العائق', t: 'select', opts: ['لا يوجد', 'المواصلات', 'وقت الحضور', 'رعاية الأطفال', 'جهاز أو اتصال']},
+    {k: 'coordinator', l: 'المنسّق', t: 'text', max: 40},
+    {k: 'registered', l: 'تاريخ التسجيل', t: 'date', req: 1},
+    {k: 'notes', l: 'ملاحظات', t: 'text', max: 200}]},
+  programs: {sheet: 'البرامج', pre: 'P', one: 'برنامج', fields: [
+    {k: 'id', l: 'كود البرنامج', t: 'id'},
+    {k: 'name', l: 'اسم البرنامج', t: 'text', req: 1, max: 80},
+    {k: 'craft', l: 'الحرفة', t: 'craft', req: 1},
+    {k: 'goal', l: 'يخدم هدف', t: 'select', req: 1, opts: GOALS},
+    {k: 'mode', l: 'نمط الحضور', t: 'select', req: 1, opts: ['حضوري', 'مرن']},
+    {k: 'partner', l: 'الجهة المنفذة', t: 'text', max: 80},
+    {k: 'district', l: 'حي مقر التدريب', t: 'district'},
+    {k: 'loc', l: 'موقع المقر (رابط خرائط Google أو إحداثيات)', t: 'loc'},
+    {k: 'start', l: 'تاريخ البدء', t: 'date'},
+    {k: 'weeks', l: 'المدة بالأسابيع', t: 'number', min: 1, max: 104},
+    {k: 'seats', l: 'عدد المقاعد', t: 'number', req: 1, min: 1, max: 500},
+    {k: 'cost', l: 'تكلفة المتدرب (ريال)', t: 'number', min: 0, max: 200000},
+    {k: 'status', l: 'حالة البرنامج', t: 'select', req: 1, opts: ['مخطط', 'قائم', 'منتهٍ']}]},
+  enrolls: {sheet: 'الالتحاق', pre: 'E', one: 'التحاق', fields: [
+    {k: 'id', l: 'كود الالتحاق', t: 'id'},
+    {k: 'person', l: 'كود المستفيد', t: 'ref', ref: 'people', req: 1},
+    {k: 'program', l: 'كود البرنامج', t: 'ref', ref: 'programs', req: 1},
+    {k: 'status', l: 'حالة الالتحاق', t: 'select', req: 1, opts: ['مرشّح', 'ملتحق', 'أتمّ', 'منسحب']},
+    {k: 'attendance', l: 'نسبة الحضور (%)', t: 'number', min: 0, max: 100},
+    {k: 'certificate', l: 'الشهادة', t: 'select', opts: ['لا', 'نعم']},
+    {k: 'date', l: 'تاريخ الالتحاق', t: 'date'},
+    {k: 'note', l: 'ملاحظة', t: 'text', max: 160}]},
+  outcomes: {sheet: 'التوظيف والدخل', pre: 'O', one: 'نتيجة', fields: [
+    {k: 'id', l: 'كود النتيجة', t: 'id'},
+    {k: 'person', l: 'كود المستفيد', t: 'ref', ref: 'people', req: 1},
+    {k: 'type', l: 'نوع الدخل', t: 'select', req: 1, opts: ['وظيفة', 'مشروع منزلي', 'عمل حر']},
+    {k: 'craft', l: 'الحرفة', t: 'craft'},
+    {k: 'employer', l: 'جهة العمل أو وصف المشروع', t: 'text', max: 100},
+    {k: 'district', l: 'حي جهة العمل', t: 'district'},
+    {k: 'loc', l: 'موقع جهة العمل (رابط خرائط Google أو إحداثيات)', t: 'loc'},
+    {k: 'start', l: 'تاريخ البدء', t: 'date', req: 1},
+    {k: 'income', l: 'الدخل الشهري الجديد (ريال)', t: 'number', req: 1, min: 0, max: 100000},
+    {k: 'f30', l: 'متابعة 30 يومًا', t: 'select', opts: FOLLOW},
+    {k: 'f90', l: 'متابعة 90 يومًا', t: 'select', opts: FOLLOW},
+    {k: 'f180', l: 'متابعة 180 يومًا', t: 'select', opts: FOLLOW},
+    {k: 'note', l: 'ملاحظة', t: 'text', max: 160}]}
+};
+const ORDER = ['crafts', 'people', 'programs', 'enrolls', 'outcomes'];
+const SETTINGS = [['head', 'الحد المانع للعائل (ريال)', 1, 100000], ['dep', 'الحد المانع لكل تابع (ريال)', 0, 100000], ['cap', 'سقف الدخل المحدود (% من الحد المانع)', 100, 1000]];
+const LISTS_SHEET = 'أحياء مكة';
+const README = [
+  ['الغرض', 'ملف بيانات لوحة تمكين عضيد. البيانات المرفقة وهمية لأغراض العرض.'],
+  ['الربط', 'كود المستفيد يربط ورقتي الالتحاق والتوظيف بورقة المستفيدين، وكود البرنامج يربط الالتحاق بورقة البرامج.'],
+  ['صف جديد', 'اترك خانة الكود فارغة وسيُنشأ كود جديد عند الاستيراد. إذا كتبت كودًا موجودًا يُحدَّث سجله.'],
+  ['الخانات الفارغة', 'عند تحديث سجل موجود، الخانة الفارغة لا تمسح القيمة المحفوظة.'],
+  ['الحرف', 'ورقة «الحرف» هي دليل الحرف. اكتب اسم الحرفة في الأوراق الأخرى كما هو في الدليل، أو أضف الحرفة في ورقة الحرف أولًا.'],
+  ['المواقع', 'عمود الموقع يقبل إحداثيات مثل 21.4225, 39.8262 أو رابط خرائط Google الكامل. إذا تُرك الحي فارغًا يُستنتج من الموقع. الموقع لمقرات التدريب وجهات العمل فقط، ولا يُسجَّل عنوان منزل مستفيد أو مشروع منزلي.'],
+  ['الأحياء', 'اختر الحي من القائمة. القائمة كاملة في ورقة «' + LISTS_SHEET + '»، وهي التي تظهر على الخريطة.'],
+  ['التواريخ', 'ميلادية بصيغة 2026-01-31. التاريخ الهجري يُرفض مع تنبيه.'],
+  ['القوائم', 'الأعمدة ذات القوائم المنسدلة تقبل قيم القائمة فقط.'],
+  ['الأعمدة المحسوبة', 'شريحة الدخل ومرحلة الرحلة تُحسبان في اللوحة، ويُتجاهل تعديلهما عند الاستيراد.'],
+  ['العناوين', 'لا تغيّر أسماء الأوراق ولا عناوين الأعمدة.']];
+
+/* ---------- demo data in Makkah districts (dates relative to today) ---------- */
+function seed(){
+  // [name, gender, age, district, family, income, edu, goal, craft, craft2, barrier, coordinator, registered]
+  const P = [
+    ['نورة س.', 'أنثى', 34, 'العزيزية', 5, 0, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', 'تعديل الملابس وإصلاحها', 'رعاية الأطفال', 'سارة', -230],
+    ['هيا م.', 'أنثى', 41, 'العزيزية', 6, 1100, 'ابتدائي', 'دخل مرن', 'خياطة وتفصيل', 'تطريز وخياطة يدوية', 'المواصلات', 'سارة', -228],
+    ['فهد ع.', 'ذكر', 23, 'الشوقية', 7, 2800, 'ثانوي', 'وظيفة', 'صيانة الجوالات', 'الدعم الفني للحاسب', 'لا يوجد', 'خالد', -226],
+    ['سلمان ر.', 'ذكر', 27, 'الشوقية', 4, 0, 'ثانوي', 'وظيفة', 'صيانة الجوالات', 'صيانة السيارات (ميكانيكا)', 'المواصلات', 'خالد', -224],
+    ['مريم ح.', 'أنثى', 29, 'الزاهر', 3, 1500, 'ثانوي', 'وظيفة', 'خدمة العملاء ومراكز الاتصال', 'إكسل والمهارات المكتبية', 'وقت الحضور', 'نورة', -120],
+    ['عبير ف.', 'أنثى', 38, 'الزاهر', 6, 3200, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', 'تعديل الملابس وإصلاحها', 'لا يوجد', 'نورة', -222],
+    ['تركي ن.', 'ذكر', 21, 'الكعكية', 6, 3900, 'ثانوي', 'وظيفة', 'صيانة الجوالات', 'صيانة الأجهزة المنزلية', 'لا يوجد', 'خالد', -220],
+    ['أمل ص.', 'أنثى', 45, 'الكعكية', 4, 0, 'ابتدائي', 'دخل مرن', 'تعديل الملابس وإصلاحها', '', 'المواصلات', 'سارة', -218],
+    ['ريم ك.', 'أنثى', 26, 'النسيم', 2, 900, 'دبلوم', 'وظيفة', 'خدمة العملاء ومراكز الاتصال', 'تحليل البيانات', 'جهاز أو اتصال', 'نورة', -100],
+    ['ماجد ط.', 'ذكر', 32, 'النسيم', 5, 2000, 'متوسط', 'وظيفة', 'التكييف والتبريد', 'الكهرباء المنزلية', 'وقت الحضور', 'خالد', -216],
+    ['جواهر ب.', 'أنثى', 36, 'العزيزية', 7, 2600, 'ثانوي', 'دخل مرن', 'تعديل الملابس وإصلاحها', 'صناعة الإكسسوارات والمشغولات اليدوية', 'رعاية الأطفال', 'سارة', -214],
+    ['سعاد د.', 'أنثى', 52, 'الشوقية', 3, 0, 'ابتدائي', 'تهيئة', 'تطريز وخياطة يدوية', '', 'المواصلات', 'سارة', -60],
+    ['ياسر ج.', 'ذكر', 24, 'الزاهر', 4, 4200, 'ثانوي', 'وظيفة', 'صيانة الجوالات', 'تركيب كاميرات المراقبة والشبكات', 'لا يوجد', 'خالد', -212],
+    ['لطيفة و.', 'أنثى', 31, 'الكعكية', 5, 1800, 'ثانوي', 'دخل مرن', 'التجارة الإلكترونية وإدارة المتاجر', 'التصوير والمونتاج', 'رعاية الأطفال', 'نورة', -50],
+    ['بدر ش.', 'ذكر', 28, 'النسيم', 4, 0, 'متوسط', 'وظيفة', 'صيانة الجوالات', '', 'لا يوجد', 'خالد', -210],
+    ['منيرة غ.', 'أنثى', 39, 'العزيزية', 9, 3400, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', 'التجارة الإلكترونية وإدارة المتاجر', 'لا يوجد', 'سارة', -208],
+    ['شهد ل.', 'أنثى', 22, 'الشوقية', 5, 4300, 'ثانوي', 'وظيفة', 'خدمة العملاء ومراكز الاتصال', 'التسويق الرقمي وإدارة الحسابات', 'وقت الحضور', 'نورة', -45],
+    ['عبدالله ق.', 'ذكر', 35, 'الزاهر', 6, 1300, 'ابتدائي', 'وظيفة', 'التكييف والتبريد', '', 'المواصلات', 'خالد', -55],
+    ['حصة ي.', 'أنثى', 43, 'الكعكية', 4, 0, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', '', 'لا يوجد', 'سارة', -206],
+    ['دانة هـ.', 'أنثى', 25, 'النسيم', 2, 5200, 'جامعي', 'وظيفة', 'تحليل البيانات', 'التصميم الجرافيكي', 'لا يوجد', 'نورة', -40],
+    ['راشد ت.', 'ذكر', 30, 'العزيزية', 5, 4100, 'ثانوي', 'وظيفة', 'التكييف والتبريد', 'الكهرباء المنزلية', 'لا يوجد', 'خالد', -52],
+    ['وفاء ز.', 'أنثى', 33, 'الشوقية', 6, 0, 'متوسط', '', '', '', 'رعاية الأطفال', 'سارة', -12],
+    ['نايف أ.', 'ذكر', 26, 'الزاهر', 4, 1700, 'ثانوي', '', '', '', '', 'خالد', -8],
+    ['غادة خ.', 'أنثى', 37, 'الكعكية', 7, 2900, 'متوسط', 'دخل مرن', 'الإنتاج الغذائي المنزلي', 'الحلويات والمخبوزات', 'رعاية الأطفال', 'سارة', -6],
+    ['خلود م.', 'أنثى', 30, 'المعابدة', 6, 0, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', '', 'رعاية الأطفال', 'سارة', -200],
+    ['عائشة ن.', 'أنثى', 47, 'المعابدة', 5, 1200, 'ابتدائي', 'دخل مرن', 'خياطة وتفصيل', '', 'المواصلات', 'سارة', -198],
+    ['فيصل ح.', 'ذكر', 25, 'المعابدة', 6, 2200, 'ثانوي', 'وظيفة', 'صيانة الجوالات', '', 'لا يوجد', 'خالد', -196],
+    ['أسماء ع.', 'أنثى', 35, 'العتيبية', 8, 1600, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', 'تعديل الملابس وإصلاحها', 'رعاية الأطفال', 'سارة', -194],
+    ['مشعل ب.', 'ذكر', 29, 'العتيبية', 5, 0, 'ثانوي', 'وظيفة', 'صيانة الجوالات', 'صيانة السيارات (ميكانيكا)', 'المواصلات', 'خالد', -192],
+    ['رحاب س.', 'أنثى', 27, 'العتيبية', 4, 2500, 'دبلوم', 'وظيفة', 'خدمة العملاء ومراكز الاتصال', 'إدخال البيانات والأرشفة', 'وقت الحضور', 'نورة', -90],
+    ['زينب ك.', 'أنثى', 39, 'الرصيفة', 7, 0, 'متوسط', 'دخل مرن', 'خياطة وتفصيل', '', 'لا يوجد', 'سارة', -186],
+    ['عمر ف.', 'ذكر', 31, 'الرصيفة', 5, 3000, 'ثانوي', 'وظيفة', 'صيانة الجوالات', 'الدعم الفني للحاسب', 'لا يوجد', 'خالد', -184],
+    ['هند ر.', 'أنثى', 33, 'الرصيفة', 6, 1900, 'ثانوي', 'دخل مرن', 'تعديل الملابس وإصلاحها', 'التجارة الإلكترونية وإدارة المتاجر', 'رعاية الأطفال', 'نورة', -30],
+    ['سارة ج.', 'أنثى', 28, 'الهجرة', 4, 1400, 'ثانوي', 'وظيفة', 'خدمة العملاء ومراكز الاتصال', 'الترجمة', 'المواصلات', 'نورة', -26],
+    ['حمد ط.', 'ذكر', 24, 'الهجرة', 6, 0, 'متوسط', 'وظيفة', 'التكييف والتبريد', 'صيانة السيارات (ميكانيكا)', 'المواصلات', 'خالد', -20],
+    ['ليلى ص.', 'أنثى', 42, 'الهجرة', 5, 2400, 'ابتدائي', 'دخل مرن', 'التجارة الإلكترونية وإدارة المتاجر', 'الإنتاج الغذائي المنزلي', 'وقت الحضور', 'سارة', -15],
+    ['مازن ع.', 'ذكر', 27, 'الهجرة', 5, 0, 'ثانوي', 'وظيفة', 'صيانة السيارات (ميكانيكا)', 'كهرباء السيارات', 'لا يوجد', 'خالد', -40],
+    ['أنس ف.', 'ذكر', 23, 'العتيبية', 6, 1500, 'دبلوم', 'وظيفة', 'تحليل البيانات', 'إكسل والمهارات المكتبية', 'جهاز أو اتصال', 'نورة', -35],
+    ['نوف ق.', 'أنثى', 26, 'الزاهر', 4, 0, 'جامعي', 'وظيفة', 'تحليل البيانات', 'التصميم الجرافيكي', 'رعاية الأطفال', 'نورة', -30],
+    ['سامي ر.', 'ذكر', 34, 'الكعكية', 7, 2100, 'متوسط', 'وظيفة', 'نجارة', 'تنجيد وتجديد الأثاث', 'المواصلات', 'خالد', -18],
+    ['بشرى ن.', 'أنثى', 31, 'النسيم', 5, 1300, 'ثانوي', 'دخل مرن', 'الطباعة ثلاثية الأبعاد', 'التصميم الجرافيكي', 'وقت الحضور', 'نورة', -14]];
+  // [name, craft, goal, mode, partner, district, start, weeks, seats, cost, status, loc]
+  const G = [
+    ['خياطة وتفصيل: المستوى الأساسي', 'خياطة وتفصيل', 'دخل مرن', 'حضوري', 'مشغل الحي (وهمي)', 'العزيزية', -170, 8, 12, 1800, 'منتهٍ', locNear('العزيزية', 87, -50)],
+    ['خياطة متقدمة وتعديل الملابس', 'تعديل الملابس وإصلاحها', 'دخل مرن', 'مرن', 'مشغل الحي (وهمي)', 'المعابدة', -20, 6, 10, 2200, 'قائم', ''],
+    ['صيانة الجوالات الأساسية', 'صيانة الجوالات', 'وظيفة', 'حضوري', 'مركز صيانة شريك (وهمي)', 'الزاهر', -190, 10, 12, 3200, 'منتهٍ', ''],
+    ['صيانة التكييف والتبريد', 'التكييف والتبريد', 'وظيفة', 'حضوري', 'معهد تدريب شريك (وهمي)', 'الرصيفة', -25, 12, 10, 4500, 'قائم', locNear('الرصيفة', 0, 85)],
+    ['خدمة العملاء والمهارات المكتبية', 'خدمة العملاء ومراكز الاتصال', 'وظيفة', 'مرن', 'منصة تدريب عن بعد (وهمية)', '', 10, 6, 15, 900, 'مخطط', ''],
+    ['تشغيل متجر إلكتروني للأسر المنتجة', 'التجارة الإلكترونية وإدارة المتاجر', 'دخل مرن', 'مرن', 'حاضنة أعمال شريكة (وهمية)', 'النسيم', 21, 5, 10, 1200, 'مخطط', ''],
+    ['صيانة الأجهزة المنزلية', 'صيانة الأجهزة المنزلية', 'وظيفة', 'حضوري', 'ورشة شريكة (وهمية)', 'الشوقية', 35, 8, 10, 2800, 'مخطط', ''],
+    ['نجارة وتصنيع الأثاث الخفيف', 'نجارة', 'وظيفة', 'حضوري', 'ورشة نجارة شريكة (وهمية)', 'الكعكية', 28, 10, 8, 3500, 'مخطط', ''],
+    ['صيانة السيارات الأساسية', 'صيانة السيارات (ميكانيكا)', 'وظيفة', 'حضوري', 'ورشة سيارات شريكة (وهمية)', 'العتيبية', -15, 12, 10, 5200, 'قائم', locNear('العتيبية', 0, 85)],
+    ['الطباعة ثلاثية الأبعاد والتشطيب', 'الطباعة ثلاثية الأبعاد', 'دخل مرن', 'حضوري', 'معمل تصنيع رقمي (وهمي)', 'الزاهر', 42, 6, 8, 3000, 'مخطط', ''],
+    ['تحليل البيانات بإكسل ولوحات المعلومات', 'تحليل البيانات', 'وظيفة', 'مرن', 'منصة تدريب عن بعد (وهمية)', '', -10, 8, 12, 1500, 'قائم', '']];
+  const E = [
+    [0, 0, 'أتمّ', 92, 'نعم', -172], [1, 0, 'أتمّ', 88, 'نعم', -172], [5, 0, 'أتمّ', 95, 'نعم', -172], [7, 0, 'أتمّ', 81, 'نعم', -172],
+    [10, 0, 'منسحب', 35, 'لا', -172], [15, 0, 'أتمّ', 90, 'نعم', -172], [18, 0, 'أتمّ', 86, 'نعم', -172], [24, 0, 'أتمّ', 93, 'نعم', -172],
+    [25, 0, 'أتمّ', 87, 'نعم', -172], [27, 0, 'أتمّ', 84, 'نعم', -172], [30, 0, 'منسحب', 30, 'لا', -172],
+    [2, 2, 'أتمّ', 94, 'نعم', -192], [3, 2, 'أتمّ', 85, 'نعم', -192], [6, 2, 'أتمّ', 90, 'نعم', -192], [9, 2, 'منسحب', 40, 'لا', -192],
+    [12, 2, 'أتمّ', 97, 'نعم', -192], [14, 2, 'أتمّ', 83, 'نعم', -192], [26, 2, 'أتمّ', 89, 'نعم', -192], [28, 2, 'أتمّ', 82, 'نعم', -192], [31, 2, 'أتمّ', 91, 'نعم', -192],
+    [0, 1, 'ملتحق', 90, 'لا', -22], [5, 1, 'ملتحق', 84, 'لا', -22], [10, 1, 'ملتحق', 52, 'لا', -22], [11, 1, 'ملتحق', 78, 'لا', -22], [27, 1, 'ملتحق', 88, 'لا', -22], [32, 1, 'ملتحق', 81, 'لا', -22],
+    [17, 3, 'ملتحق', 88, 'لا', -27], [20, 3, 'ملتحق', 91, 'لا', -27], [9, 3, 'ملتحق', 58, 'لا', -27], [34, 3, 'ملتحق', 76, 'لا', -27],
+    [4, 4, 'مرشّح', '', 'لا', -5], [8, 4, 'مرشّح', '', 'لا', -5], [16, 4, 'مرشّح', '', 'لا', -4], [29, 4, 'مرشّح', '', 'لا', -4], [33, 4, 'مرشّح', '', 'لا', -3],
+    [13, 5, 'مرشّح', '', 'لا', -3], [35, 5, 'مرشّح', '', 'لا', -2],
+    [3, 8, 'ملتحق', 80, 'لا', -15], [36, 8, 'ملتحق', 88, 'لا', -15], [39, 7, 'مرشّح', '', 'لا', -6], [40, 9, 'مرشّح', '', 'لا', -4],
+    [37, 10, 'ملتحق', 93, 'لا', -10], [38, 10, 'ملتحق', 87, 'لا', -10]];
+  // [person, type, employer, district, start, income, f30, f90, f180, loc]
+  const O = [
+    [1, 'مشروع منزلي', 'تفصيل وتعديل ملابس من المنزل', '', -100, 1900, 'مستمر', 'مستمر', '', ''],
+    [5, 'مشروع منزلي', 'خياطة زي مدرسي بالطلب', '', -96, 2400, 'مستمر', 'مستمر', '', ''],
+    [7, 'مشروع منزلي', 'تعديل ملابس لأهل الحي', '', -98, 1400, 'مستمر', '', '', ''],
+    [15, 'مشروع منزلي', 'خياطة مفارش وستائر', '', -60, 2100, 'مستمر', '', '', ''],
+    [18, 'عمل حر', 'مشغل الحي (وهمي)', 'العزيزية', -40, 1600, '', '', '', ''],
+    [24, 'مشروع منزلي', 'خياطة عبايات بالطلب', '', -70, 2000, 'مستمر', '', '', ''],
+    [25, 'عمل حر', 'مشغل الحي (وهمي)', 'العزيزية', -65, 1500, 'مستمر', '', '', ''],
+    [2, 'وظيفة', 'محل صيانة جوالات (وهمي)', 'الزاهر', -70, 4000, 'مستمر', '', '', ''],
+    [6, 'وظيفة', 'مركز خدمة أجهزة (وهمي)', 'النسيم', -65, 4200, 'مستمر', '', '', ''],
+    [12, 'وظيفة', 'شركة اتصالات (وهمية)', 'العتيبية', -110, 4800, 'مستمر', 'مستمر', '', locNear('العتيبية', 43, -74)],
+    [3, 'وظيفة', 'محل صيانة الكعكية (وهمي)', 'الكعكية', -60, 3500, 'توقف', '', '', ''],
+    [14, 'عمل حر', 'صيانة جوالات متنقلة', '', -35, 2200, 'مستمر', '', '', ''],
+    [26, 'وظيفة', 'محل صيانة جوالات (وهمي)', 'الزاهر', -80, 3800, 'مستمر', '', '', ''],
+    [28, 'وظيفة', 'مركز صيانة الرصيفة (وهمي)', 'الرصيفة', -50, 3600, 'مستمر', '', '', ''],
+    [31, 'وظيفة', 'شركة تقنية (وهمية)', 'العزيزية', -100, 5000, 'مستمر', 'مستمر', '', '']];
+  const id = (pre, i) => pre + '-' + String(i + 1).padStart(3, '0');
+  const people = P.map((r, i) => ({id: id('B', i), name: r[0], gender: r[1], age: r[2], district: r[3], family: r[4], income: r[5], edu: r[6], goal: r[7], craft: r[8], craft2: r[9], barrier: r[10], coordinator: r[11], registered: D(r[12]), notes: ''}));
+  return {
+    crafts: DEFAULT_CRAFTS.map((r, i) => ({id: id('C', i), name: r[0], cat: CATN[r[1]], goal: CRAFT_GOALS[r[2]], note: r[3]})),
+    people,
+    programs: G.map((r, i) => ({id: id('P', i), name: r[0], craft: r[1], goal: r[2], mode: r[3], partner: r[4], district: r[5], loc: r[11], start: D(r[6]), weeks: r[7], seats: r[8], cost: r[9], status: r[10]})),
+    enrolls: E.map((r, i) => ({id: id('E', i), person: id('B', r[0]), program: id('P', r[1]), status: r[2], attendance: r[3], certificate: r[4], date: D(r[5]), note: ''})),
+    outcomes: O.map((r, i) => ({id: id('O', i), person: id('B', r[0]), type: r[1], craft: people[r[0]].craft, employer: r[2], district: r[3], loc: r[9], start: D(r[4]), income: r[5], f30: r[6], f90: r[7], f180: r[8], note: ''})),
+    settings: {head: 1320, dep: 660, cap: 200}
+  };
+}
+
+/* ---------- state ---------- */
+const KEY = 'adeid-tamkeen-demo-v3';
+function load(){ try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && ORDER.every(k => Array.isArray(d[k])) && d.settings && d.settings.head) return d; } catch {} return null; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} }
+let db = load() || seed();
+const PAGES = [
+  {k: 'summary', l: 'الملخص', g: 'اللوحات'}, {k: 'map', l: 'الخريطة', g: 'اللوحات'}, {k: 'impact', l: 'الأثر والدخل', g: 'اللوحات'}, {k: 'demand', l: 'الطلب على الحرف', g: 'اللوحات'}, {k: 'tasks', l: 'المهام', g: 'اللوحات'},
+  {k: 'people', l: 'المستفيدون', g: 'السجلات'}, {k: 'crafts', l: 'دليل الحرف', g: 'السجلات'}, {k: 'programs', l: 'البرامج', g: 'السجلات'}, {k: 'training', l: 'التدريب', g: 'السجلات'}, {k: 'outcomes', l: 'التوظيف والدخل', g: 'السجلات'},
+  {k: 'excel', l: 'إكسل والإعدادات', g: 'الأدوات'}];
+const DASH = ['summary', 'map', 'impact', 'demand', 'programs'];
+const FILT0 = {q: '', band: '', stage: '', district: '', craft: '', cat: '', cq: ''};
+let view = 'summary', filt = {...FILT0}, pending = null, toastT;
+const pager = {};
+let mapState = {metric: 'people', showP: true, showE: true, sel: null, vb: null, craft: '', placing: null};
+
+/* ---------- derived values ---------- */
+const S = () => db.settings;
+const byId = (ent, id) => db[ent].find(r => r.id === id);
+const enrOf = id => db.enrolls.filter(e => e.person === id);
+const outOf = id => db.outcomes.filter(o => o.person === id);
+const threshold = p => S().head + S().dep * Math.max(0, (+p.family || 1) - 1);
+const BANDS = ['بلا دخل', 'دون الحد المانع', 'دخل محدود', 'فوق السقف'];
+const bandFor = (p, inc) => { const t = threshold(p); return inc === 0 ? BANDS[0] : inc < t ? BANDS[1] : inc < t * S().cap / 100 ? BANDS[2] : BANDS[3]; };
+const band = p => bandFor(p, +p.income || 0);
+const stopped = o => [o.f30, o.f90, o.f180].includes('توقف');
+const liveOut = id => outOf(id).filter(o => !stopped(o));
+const incomeNow = p => (+p.income || 0) + liveOut(p.id).reduce((s, o) => s + (+o.income || 0), 0);
+const below = p => band(p) === BANDS[0] || band(p) === BANDS[1];
+const assessed = p => !!(p.goal && p.craft);
+const craftBy = n => db.crafts.find(c => c.name === n);
+const catOf = n => (craftBy(n) || {}).cat || '';
+const wants = (p, c) => p.craft === c || p.craft2 === c;
+const liveCraftMap = () => new Map(db.crafts.map(c => [norm(c.name), c.name]));
+function craftStats(){
+  const m = new Map(db.crafts.map(c => [c.name, {c, want: 0, first: 0, open: [], free: 0, training: 0, earning: 0}]));
+  for (const p of db.people){ const a = m.get(p.craft); if (a){ a.want++; a.first++; } const b = p.craft2 !== p.craft && m.get(p.craft2); if (b) b.want++; }
+  for (const g of db.programs){ const a = m.get(g.craft); if (!a || g.status === 'منتهٍ') continue; a.open.push(g); a.free += free(g); }
+  for (const e of db.enrolls){ if (e.status !== 'ملتحق') continue; const g = byId('programs', e.program), a = g && m.get(g.craft); if (a) a.training++; }
+  const earn = new Map(); for (const o of db.outcomes){ if (stopped(o) || !m.has(o.craft)) continue; if (!earn.has(o.craft)) earn.set(o.craft, new Set()); earn.get(o.craft).add(o.person); }
+  for (const [c, set] of earn) m.get(c).earning = set.size;
+  return m;
+}
+const craftState = a => a.open.length ? ['يوجد برنامج', 'good'] : a.want ? ['طلب بلا برنامج', 'warn'] : ['لا طلب بعد', 'neu'];
+const STAGES = ['مسجّل', 'مقيَّم', 'مرشّح', 'في التدريب', 'أتمّ التدريب', 'لديه دخل', 'دخل مستمر'];
+function stage(p){
+  const es = enrOf(p.id), os = liveOut(p.id);
+  if (os.some(o => o.f90 === 'مستمر')) return 'دخل مستمر';
+  if (os.length) return 'لديه دخل';
+  if (es.some(e => e.status === 'ملتحق')) return 'في التدريب';
+  if (es.some(e => e.status === 'أتمّ')) return 'أتمّ التدريب';
+  if (es.some(e => e.status === 'مرشّح')) return 'مرشّح';
+  return assessed(p) ? 'مقيَّم' : 'مسجّل';
+}
+const hasIncome = p => liveOut(p.id).length > 0;
+const inTraining = p => enrOf(p.id).some(e => e.status === 'ملتحق');
+const taken = g => db.enrolls.filter(e => e.program === g.id && (e.status === 'ملتحق' || e.status === 'أتمّ')).length;
+const nominated = g => db.enrolls.filter(e => e.program === g.id && e.status === 'مرشّح').length;
+const free = g => Math.max(0, (+g.seats || 0) - taken(g));
+function journey(){
+  const P = db.people, has = (id, f) => db.enrolls.some(e => e.person === id && f(e));
+  return [
+    ['مسجّلون', P.length],
+    ['قُيّموا: الهدف والحرفة', P.filter(assessed).length],
+    ['التحقوا بتدريب', P.filter(p => has(p.id, e => e.status !== 'مرشّح')).length],
+    ['أتمّوا التدريب', P.filter(p => has(p.id, e => e.status === 'أتمّ')).length],
+    ['بدأوا عملًا أو دخلًا', P.filter(p => outOf(p.id).length).length],
+    ['مستمرون بعد 90 يومًا', P.filter(p => liveOut(p.id).some(o => o.f90 === 'مستمر')).length]];
+}
+function kpis(){
+  const P = db.people, live = db.outcomes.filter(o => !stopped(o));
+  const livePeople = P.filter(hasIncome);
+  const done = new Set(db.programs.filter(g => g.status === 'منتهٍ').map(g => g.id));
+  return {
+    below: P.filter(below).length,
+    noInc: P.filter(p => band(p) === BANDS[0]).length,
+    training: P.filter(inTraining).length,
+    running: db.programs.filter(g => g.status === 'قائم').length,
+    live: livePeople.length,
+    crossed: livePeople.filter(p => (+p.income || 0) < threshold(p) && incomeNow(p) >= threshold(p)).length,
+    avgNew: live.length ? live.reduce((s, o) => s + (+o.income || 0), 0) / live.length : 0,
+    cost: db.enrolls.filter(e => done.has(e.program) && e.status !== 'مرشّح').reduce((s, e) => s + (+(byId('programs', e.program) || {}).cost || 0), 0)
+  };
+}
+function alerts(){
+  const out = [], name = id => (byId('people', id) || {}).name || id;
+  for (const o of db.outcomes){
+    if (stopped(o) || !o.start) continue;
+    for (const [k, n] of [['f30', 30], ['f90', 90], ['f180', 180]]) if (!o[k]){ const due = addDays(o.start, n); if (due <= TODAY) out.push({t: 'متابعة ' + n + ' يومًا مستحقة منذ ' + L(due), who: name(o.person), act: 'edit', ent: 'outcomes', id: o.id, kind: 'متابعة الدخل', sev: daysSince(due) > 7 ? 'crit' : 'warn'}); break; }
+  }
+  for (const e of db.enrolls) if (e.status === 'ملتحق' && e.attendance !== '' && +e.attendance < 60) out.push({t: 'حضور منخفض: ' + L(fmt(e.attendance) + '%'), who: name(e.person), act: 'edit', ent: 'enrolls', id: e.id, kind: 'تدريب', sev: +e.attendance < 50 ? 'crit' : 'warn'});
+  for (const p of db.people) if (!assessed(p)) out.push({t: 'لم يُقيَّم بعد: الهدف أو الحرفة غير محددة', who: p.name, act: 'edit', ent: 'people', id: p.id, kind: 'تقييم', sev: 'warn'});
+  for (const p of db.people) if (assessed(p) && !enrOf(p.id).length && !outOf(p.id).length) out.push({t: 'قُيّم ولم يُرشَّح لبرنامج', who: p.name, act: 'view', id: p.id, kind: 'ترشيح', sev: 'info'});
+  for (const g of db.programs) if (g.status === 'مخطط' && g.start && g.start >= TODAY && g.start <= D(14) && free(g) > 0) out.push({t: 'يبدأ قريبًا، والمقاعد الشاغرة ' + fmt(free(g)), who: g.name, act: 'edit', ent: 'programs', id: g.id, kind: 'برنامج', sev: 'info'});
+  const rank = {crit: 0, warn: 1, info: 2};
+  return out.sort((a, b) => rank[a.sev] - rank[b.sev]);
+}
+const taskItem = (a, withKind) => '<li><span class="task-main"><span class="task-who">' + pill(SEVL[a.sev], a.sev) + (withKind ? '<span class="tag">' + esc(a.kind) + '</span>' : '') + '<strong>' + esc(a.who) + '</strong></span><span class="muted">' + esc(a.t) + '</span></span><button class="btn small" type="button" data-act="' + a.act + '"' + (a.ent ? ' data-ent="' + a.ent + '"' : '') + ' data-id="' + esc(a.id) + '">فتح</button></li>';
+function suggest(p){
+  const mine = new Set(enrOf(p.id).map(e => e.program)), cats = [p.craft, p.craft2].filter(Boolean).map(catOf);
+  return db.programs.filter(g => g.status !== 'منتهٍ' && !mine.has(g.id)).map(g => {
+    const why = []; let s = 0;
+    if (p.craft && g.craft === p.craft){ s += 4; why.push('يطابق الحرفة المطلوبة'); }
+    else if (p.craft2 && g.craft === p.craft2){ s += 3; why.push('يطابق الحرفة الثانية'); }
+    else if (cats.includes(catOf(g.craft))){ s += 1; why.push('من الفئة نفسها: ' + catOf(g.craft)); }
+    if (p.goal && g.goal === p.goal){ s += 2; why.push('يخدم هدف «' + p.goal + '»'); }
+    if (['المواصلات', 'وقت الحضور', 'رعاية الأطفال'].includes(p.barrier) && g.mode === 'مرن'){ s += 2; why.push('نمط مرن يخفف عائق ' + p.barrier); }
+    if (g.district && g.district === p.district && g.mode === 'حضوري'){ s += 1; why.push('المقر في حيّه'); }
+    const f = free(g); if (f > 0) s += 1; why.push(f > 0 ? 'المقاعد الشاغرة ' + fmt(f) : 'لا مقاعد شاغرة');
+    return {g, s, why};
+  }).filter(x => x.s >= 4).sort((a, b) => b.s - a.s).slice(0, 3);
+}
+const usedDistricts = () => [...new Set(db.people.map(p => p.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+
+/* ---------- icons and status language ---------- */
+const IC = {
+  crit: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15 14.2H1z" fill="currentColor"/><path d="M8 6.2v3.4M8 11.7v.1" stroke="var(--surface)" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 4.7V8l2.2 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  good: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m4.8 8.2 2.1 2.1 4.3-4.4" fill="none" stroke="var(--surface)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="8" r="2.3" fill="currentColor"/></svg>',
+  neu: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+};
+const NAVIC = {
+  summary: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+  map: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  impact: '<path d="M3.5 17.5 9 12l4 3.5 7.5-8"/><path d="M15.5 7.5h5v5"/>',
+  demand: '<path d="M4 20V11M9.5 20V5M15 20v-8M20.5 20v-4M2.5 20.5h19"/>',
+  crafts: '<path d="M14.7 6.3a4 4 0 0 0-5.2 5.4l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.4-5.2l-2.6 2.6-2.4-.5-.5-2.4z"/>',
+  tasks: '<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-2.5M3.5 12l1.5 1.5L7.5 11M3.5 17.5 5 19l2.5-2.5"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.7c2 .8 3.2 2.6 3.5 5.3"/>',
+  programs: '<path d="M4 5.5C6.5 4.3 9.3 4.3 12 6c2.7-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.3-1.2-8 .5-2.7-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/>',
+  training: '<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/>',
+  outcomes: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18"/>',
+  excel: '<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5"/>'
+};
+const navIcon = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + NAVIC[k] + '</svg>';
+const pill = (text, kind) => '<span class="pill ' + kind + '">' + IC[kind] + esc(text) + '</span>';
+const SEVL = {crit: 'عاجل', warn: 'مهم', info: 'متابعة'};
+const BANDK = {'بلا دخل': 'crit', 'دون الحد المانع': 'warn', 'دخل محدود': 'info', 'فوق السقف': 'neu'};
+const ENRK = {'مرشّح': 'neu', 'ملتحق': 'info', 'أتمّ': 'good', 'منسحب': 'warn'};
+const PROGK = {'مخطط': 'info', 'قائم': 'good', 'منتهٍ': 'neu'};
+const daysSince = d => Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5);
+const stageTag = i => '<span class="stage s' + i + '"><i aria-hidden="true">' + STAGES.map((_, j) => '<b' + (j <= i ? ' class="on"' : '') + '></b>').join('') + '</i>' + STAGES[i] + '</span>';
+const segHtml = (name, opts, cur, label, idp) => '<div class="seg" role="radiogroup" aria-label="' + esc(label) + '"><span class="thumb" aria-hidden="true"></span>' + opts.map(([v, l], i) => '<label><input type="radio" id="' + (idp || name) + '-' + i + '" name="' + name + '" value="' + esc(v) + '"' + (String(v) === String(cur ?? '') ? ' checked' : '') + '>' + esc(l) + '</label>').join('') + '</div>';
+function syncSeg(root){
+  (root || document).querySelectorAll('.seg').forEach(seg => {
+    let on = null;
+    seg.querySelectorAll('label').forEach(l => { const c = l.querySelector('input').checked; l.classList.toggle('on', c); if (c) on = l; });
+    const th = seg.querySelector('.thumb'); if (!th) return;
+    if (!on || !on.offsetWidth){ th.style.opacity = '0'; return; }
+    th.style.opacity = '1'; th.style.width = on.offsetWidth + 'px'; th.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    if (!seg.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => seg.classList.add('ready')));
+  });
+}
+
+/* ---------- small renderers ---------- */
+const bandPill = p => { const b = band(p); return pill(b, BANDK[b]); };
+const stagePill = p => stageTag(STAGES.indexOf(stage(p)));
+const editBtn = (ent, id) => '<button class="btn small" type="button" data-act="edit" data-ent="' + ent + '" data-id="' + esc(id) + '">تعديل</button>';
+const bars = rows => { const max = Math.max(1, ...rows.map(r => r[1])); return '<div class="brows">' + rows.map(([l, v]) => '<div title="' + esc(l) + ': ' + fmt(v) + '"><div class="brow-label">' + esc(l) + '</div><div class="bar-row"><span class="bar" style="--r:' + (v / max).toFixed(3) + '"></span><span class="bar-val">' + fmt(v) + '</span></div></div>').join('') + '</div>'; };
+const weeksLabel = n => { n = +n || 0; return !n ? 'المدة غير محددة' : n === 1 ? 'أسبوع واحد' : n === 2 ? 'أسبوعان' : n <= 10 ? n + ' أسابيع' : n + ' أسبوعًا'; };
+const seatRow = g => '<div class="seat"><div class="seat-head"><span>' + esc(g.name) + '</span><b>' + fmt(taken(g)) + ' من ' + fmt(g.seats) + '</b></div><div class="meter"><i style="--w:' + Math.min(100, pct(taken(g), g.seats)) + '%"></i></div><div class="seat-meta">' + pill(g.status, PROGK[g.status] || 'neu') + '<span>يبدأ ' + L(esc(g.start || 'غير محدد')) + '</span><span>المرشحون ' + fmt(nominated(g)) + '</span></div></div>';
+function toast(msg, err){ const t = $('#toast'); t.textContent = msg; t.className = 'glass' + (err ? ' error' : ''); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 4500); }
+function paged(key, list, size){ const pages = Math.max(1, Math.ceil(list.length / size)); const p = Math.min(Math.max(1, pager[key] || 1), pages); pager[key] = p; return {items: list.slice((p - 1) * size, p * size), p, pages, total: list.length}; }
+function pagerHtml(key, pg){
+  if (pg.pages <= 1) return '<p class="muted">العدد: ' + fmt(pg.total) + '</p>';
+  const nums = Array.from({length: pg.pages}, (_, i) => '<button class="btn small" type="button" data-act="page" data-key="' + key + '" data-p="' + (i + 1) + '"' + (i + 1 === pg.p ? ' aria-current="true"' : '') + ' aria-label="صفحة ' + (i + 1) + '">' + (i + 1) + '</button>').join('');
+  return '<nav class="pager" aria-label="صفحات الجدول"><span class="muted">الصفحة ' + pg.p + ' من ' + pg.pages + '، العدد ' + fmt(pg.total) + '</span><span class="nums"><button class="btn small" type="button" data-act="page" data-key="' + key + '" data-p="' + (pg.p - 1) + '"' + (pg.p === 1 ? ' disabled' : '') + '>السابق</button>' + nums + '<button class="btn small" type="button" data-act="page" data-key="' + key + '" data-p="' + (pg.p + 1) + '"' + (pg.p === pg.pages ? ' disabled' : '') + '>التالي</button></span></nav>';
+}
+function head(title, sub, extra){
+  const i = DASH.indexOf(view);
+  const nav = i >= 0 ? '<div class="pg page-tools"><span>' + (i + 1) + ' من ' + DASH.length + '</span><button class="btn small" type="button" data-act="step" data-d="-1"' + (i === 0 ? ' disabled' : '') + '>السابق</button><button class="btn small" type="button" data-act="step" data-d="1"' + (i === DASH.length - 1 ? ' disabled' : '') + '>التالي</button></div>' : '';
+  return '<div class="view-head"><div><h1>' + title + '</h1>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + '</div><div class="actions">' + (extra || '') + nav + '</div></div>';
+}
+
+/* ---------- pages ---------- */
+function vSummary(){
+  const J = journey(), K = kpis(), A = alerts(), n = db.people.length, max = Math.max(1, J[0][1]);
+  const steps = J.map(([name, v], i) => '<li class="step' + (i === J.length - 1 ? ' is-goal' : '') + '" title="' + esc(name) + ': ' + fmt(v) + '"><span class="dot" aria-hidden="true"></span><div><div class="step-head"><span class="step-name">' + name + '</span>' + (i ? '<span class="step-rate">' + L(pct(v, J[i - 1][1]) + '%') + ' من السابقة</span>' : '') + '</div><div class="bar-row"><span class="bar" style="--r:' + (v / max).toFixed(3) + '"></span><span class="bar-val">' + fmt(v) + '</span></div></div></li>').join('');
+  const al = A.slice(0, 5).map(a => taskItem(a, false)).join('');
+  const progs = db.programs.filter(g => g.status !== 'منتهٍ').slice(0, 4).map(g => '<li>' + seatRow(g) + '</li>').join('');
+  return head('الملخص', fmt(J[4][1]) + ' من ' + fmt(n) + ' بدأوا عملًا أو دخلًا بعد التدريب، و' + fmt(J[5][1]) + ' أكملوا تسعين يومًا مستمرين.')
+  + '<section class="kpis" aria-label="مؤشرات رئيسية">'
+  + '<div class="kpi warn"><span>' + IC.warn + 'دون الحد المانع عند التسجيل</span><b>' + fmt(K.below) + '</b><small>من ' + fmt(n) + '، منهم ' + fmt(K.noInc) + ' بلا دخل</small></div>'
+  + '<div class="kpi info"><span>' + IC.info + 'في التدريب الآن</span><b>' + fmt(K.training) + '</b><small>البرامج القائمة: ' + fmt(K.running) + '</small></div>'
+  + '<div class="kpi good"><span>' + IC.good + 'أسر تجاوزت الحد المانع</span><b>' + fmt(K.crossed) + '</b><small>من ' + fmt(K.live) + ' لديهم دخل الآن</small></div>'
+  + '<div class="kpi"><span>تكلفة التدريب لكل حالة دخل</span><b>' + (K.live ? fmt(K.cost / K.live) : '0') + ' <small style="display:inline">ريال</small></b><small>البرامج المنتهية ÷ من لديهم دخل</small></div></section>'
+  + '<div class="grid3"><section class="card"><div class="card-head"><h2>رحلة التمكين</h2></div><ol class="steps">' + steps + '</ol></section>'
+  + '<section class="card"><div class="card-head"><h2>يحتاج متابعتك</h2>' + (A.length > 5 ? '<button class="link" type="button" data-act="nav" data-v="tasks">كل المهام (' + A.length + ')</button>' : '') + '</div>' + (al ? '<ul class="list">' + al + '</ul>' : '<p class="muted">لا تنبيهات الآن.</p>') + '</section>'
+  + '<section class="card wide"><div class="card-head"><h2>البرامج والمقاعد</h2><button class="link" type="button" data-act="nav" data-v="programs">كل البرامج</button></div>' + (progs ? '<ul class="list">' + progs + '</ul>' : '<p class="muted">لا برامج قائمة أو مخططة.</p>') + '</section></div>';
+}
+function vImpact(){
+  const P = db.people, livePeople = P.filter(hasIncome);
+  const reg = BANDS.map(b => P.filter(p => band(p) === b).length), now = BANDS.map(b => P.filter(p => bandFor(p, incomeNow(p)) === b).length);
+  const mx = Math.max(1, ...reg, ...now);
+  const pair = '<div class="pair">' + BANDS.map((b, i) => '<div class="pair-row" title="' + b + ': عند التسجيل ' + reg[i] + '، الآن ' + now[i] + '"><span class="brow-label">' + b + '</span><div><div class="bar-row"><span class="bar base" style="--r:' + (reg[i] / mx).toFixed(3) + '"></span><span class="bar-val">' + reg[i] + '</span></div><div class="bar-row"><span class="bar" style="--r:' + (now[i] / mx).toFixed(3) + '"></span><span class="bar-val">' + now[i] + '</span></div></div></div>').join('') + '</div>';
+  const before = livePeople.length ? livePeople.reduce((s, p) => s + (+p.income || 0), 0) / livePeople.length : 0;
+  const after = livePeople.length ? livePeople.reduce((s, p) => s + incomeNow(p), 0) / livePeople.length : 0;
+  const types = SCHEMA.outcomes.fields.find(f => f.k === 'type').opts.map(t => [t, db.outcomes.filter(o => o.type === t && !stopped(o)).length]);
+  const checks = [['f30', '30 يومًا'], ['f90', '90 يومًا'], ['f180', '180 يومًا']].map(([k, l]) => { const rec = db.outcomes.filter(o => o[k]); const ok = rec.filter(o => o[k] === 'مستمر').length; return '<li><div class="seat" style="flex:1 1 200px"><div class="seat-head"><span>بعد ' + l + '</span><b>' + (rec.length ? L(pct(ok, rec.length) + '%') : 'لا متابعات') + '</b></div><div class="meter"><i style="--w:' + pct(ok, rec.length) + '%"></i></div><small class="muted">مستمرون ' + ok + ' من ' + rec.length + ' سُجّلت متابعتهم</small></div></li>'; }).join('');
+  return head('الأثر والدخل', 'هل تحسّن دخل الأسر بعد التدريب؟ «الآن» يجمع دخل الأسرة عند التسجيل والدخل الجديد الذي لم يتوقف.')
+  + '<div class="grid2"><section class="card"><h2>شرائح الدخل: عند التسجيل والآن</h2><div class="legend-row"><span><i class="sw" style="background:var(--base)"></i>عند التسجيل</span><span><i class="sw" style="background:var(--mark)"></i>الآن</span></div>' + pair + '</section>'
+  + '<section class="card"><h2>دخل الأسرة لمن بدأوا دخلًا</h2><p class="muted">متوسط شهري لـ ' + fmt(livePeople.length) + ' أسرة دخلها مستمر.</p><div class="stat2"><div><small>قبل البرنامج</small><span class="big">' + fmt(before) + '</span> ريال</div><div><small>الآن</small><span class="big">' + fmt(after) + '</span> ريال</div></div><p>الزيادة ' + fmt(after - before) + ' ريال شهريًا' + (before ? ' (' + L(pct(after - before, before) + '%') + ')' : '') + '.</p></section>'
+  + '<section class="card"><h2>مصادر الدخل المستمرة</h2><p class="muted">من لديهم دخل لم يتوقف، حسب نوعه.</p>' + bars(types) + '</section>'
+  + '<section class="card"><h2>استمرار الدخل في المتابعات</h2><ul class="list">' + checks + '</ul></section></div>';
+}
+function vTasks(){
+  const A = alerts(), pg = paged('tasks', A, 7);
+  const rows = pg.items.map(a => taskItem(a, true)).join('');
+  return head('المهام', 'ما يحتاج إجراءً اليوم: متابعات مستحقة، حضور منخفض، تقييم أو ترشيح ناقص، وبرامج تبدأ قريبًا.')
+  + '<section class="card">' + (rows ? '<ul class="list">' + rows + '</ul>' : '<p class="muted">لا مهام الآن.</p>') + pagerHtml('tasks', pg, 'مهمة') + '</section>';
+}
+function vPeople(){
+  const opt = (arr, cur) => arr.map(o => '<option' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>').join('');
+  const crafts = [...new Set(db.people.flatMap(p => [p.craft, p.craft2]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+  return head('المستفيدون', 'الشريحة تُحسب من دخل الأسرة وعدد أفرادها، والمرحلة من سجلات التدريب والتوظيف.', '<button class="btn primary" type="button" data-act="add" data-ent="people">إضافة مستفيد</button>')
+  + '<div class="toolbar"><label class="field grow" for="flt-q">بحث بالاسم أو الكود<input id="flt-q" type="search" value="' + esc(filt.q) + '"></label>'
+  + '<label class="field" for="flt-district">الحي<select id="flt-district"><option value="">الكل</option>' + opt(usedDistricts(), filt.district) + '</select></label>'
+  + '<label class="field" for="flt-craft">الحرفة<select id="flt-craft"><option value="">الكل</option>' + opt(crafts, filt.craft) + '</select></label>'
+  + '<label class="field" for="flt-stage">المرحلة<select id="flt-stage"><option value="">الكل</option>' + opt(STAGES, filt.stage) + '</select></label>'
+  + '<div class="field segf" role="group" aria-labelledby="lbl-band"><span id="lbl-band">شريحة الدخل</span>' + segHtml('flt-band', [['', 'الكل']].concat(BANDS.map(b => [b, b])), filt.band, 'شريحة الدخل') + '</div></div>'
+  + '<div class="table-wrap"><table><thead><tr><th>الكود</th><th>الاسم</th><th>الحي</th><th>الحرفة المطلوبة</th><th>دخل الأسرة</th><th>الشريحة</th><th>المرحلة</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody id="people-rows"></tbody></table></div><div id="people-pager"></div>';
+}
+function peopleRows(){
+  const q = norm(filt.q);
+  const list = db.people.filter(p => (!q || norm(p.name + ' ' + p.id).includes(q)) && (!filt.district || p.district === filt.district) && (!filt.craft || wants(p, filt.craft)) && (!filt.band || band(p) === filt.band) && (!filt.stage || stage(p) === filt.stage));
+  const pg = paged('people', list, 8);
+  $('#people-rows').innerHTML = pg.items.map(p => '<tr><td class="num">' + esc(p.id) + '</td><td><button class="link" type="button" data-act="view" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button></td><td>' + esc(p.district) + '</td><td>' + (p.craft ? esc(p.craft) : '<span class="muted">لم تُحدد</span>') + '</td><td class="num">' + fmt(p.income) + '</td><td>' + bandPill(p) + '</td><td>' + stagePill(p) + '</td><td>' + editBtn('people', p.id) + '</td></tr>').join('') || '<tr><td colspan="8">لا نتائج. غيّر البحث أو التصفية.</td></tr>';
+  $('#people-pager').innerHTML = pagerHtml('people', pg);
+}
+function vPrograms(){
+  const pg = paged('programs', db.programs, 6);
+  const cards = pg.items.map(g => '<article class="card prog"><header><h3>' + esc(g.name) + '</h3>' + pill(g.status, PROGK[g.status] || 'neu') + '</header><div class="tags"><span class="tag">' + esc(g.craft) + '</span><span class="tag">يخدم «' + esc(g.goal) + '»</span><span class="tag">' + esc(g.mode) + '</span></div><div class="seat"><div class="seat-head"><span>المقاعد المشغولة</span><b>' + fmt(taken(g)) + ' من ' + fmt(g.seats) + '</b></div><div class="meter"><i style="--w:' + Math.min(100, pct(taken(g), g.seats)) + '%"></i></div><small class="muted">المرشحون ' + fmt(nominated(g)) + '، الشاغرة ' + fmt(free(g)) + '</small></div><p class="muted">' + esc(g.partner || 'الجهة غير محددة') + (g.district ? '، حي ' + esc(g.district) : '، عن بعد أو بلا مقر') + '<br>يبدأ ' + L(esc(g.start || 'غير محدد')) + '، ' + weeksLabel(g.weeks) + '، ' + fmt(g.cost) + ' ريال للمتدرب</p><div class="actions">' + editBtn('programs', g.id) + (g.district ? '<button class="btn small" type="button" data-act="map-to" data-pin="p:' + esc(g.id) + '">على الخريطة</button>' : '') + '</div></article>').join('');
+  return head('البرامج', 'دورات التدريب والتأهيل، ومقاعدها، وتكلفتها، ومقرها.', '<button class="btn primary page-tools" type="button" data-act="add" data-ent="programs">إضافة برنامج</button>') + '<div class="progs">' + (cards || '<p class="muted">لا برامج بعد.</p>') + '</div>' + pagerHtml('programs', pg, 'برنامج');
+}
+function vTraining(){
+  const list = db.enrolls.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))), pg = paged('training', list, 10);
+  const rows = pg.items.map(e => { const p = byId('people', e.person), g = byId('programs', e.program); return '<tr><td class="num">' + esc(e.id) + '</td><td>' + esc(p ? p.name : e.person) + '</td><td>' + esc(g ? g.name : e.program) + '</td><td>' + pill(e.status, ENRK[e.status] || 'neu') + '</td><td class="num">' + (e.attendance === '' ? '' : fmt(e.attendance) + '%') + '</td><td>' + esc(e.certificate) + '</td><td class="num">' + esc(e.date) + '</td><td>' + editBtn('enrolls', e.id) + '</td></tr>'; }).join('');
+  return head('التدريب', 'كل التحاق يربط مستفيدًا ببرنامج: ترشيح، ثم التحاق، ثم إتمام أو انسحاب.', '<button class="btn primary" type="button" data-act="add" data-ent="enrolls">إضافة التحاق</button>') + '<div class="table-wrap"><table><thead><tr><th>الكود</th><th>المستفيد</th><th>البرنامج</th><th>الحالة</th><th>الحضور</th><th>الشهادة</th><th>التاريخ</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody>' + (rows || '<tr><td colspan="8">لا سجلات بعد.</td></tr>') + '</tbody></table></div>' + pagerHtml('training', pg, 'التحاق');
+}
+function follow(o, k, n){ if (o[k]) return o[k] === 'مستمر' ? pill('مستمر', 'good') : pill('توقف', 'crit'); if (stopped(o)) return ''; const due = o.start && addDays(o.start, n); return due && due <= TODAY ? (daysSince(due) > 7 ? pill('متأخرة', 'crit') : pill('مستحقة', 'warn')) : '<span class="muted">لم يحن</span>'; }
+function vOutcomes(){
+  const list = db.outcomes.slice().sort((a, b) => String(b.start).localeCompare(String(a.start))), pg = paged('outcomes', list, 10);
+  const rows = pg.items.map(o => { const p = byId('people', o.person); return '<tr><td class="num">' + esc(o.id) + '</td><td>' + esc(p ? p.name : o.person) + '</td><td>' + esc(o.type) + '</td><td>' + esc(o.employer) + '</td><td>' + esc(o.district) + '</td><td class="num">' + esc(o.start) + '</td><td class="num">' + fmt(o.income) + '</td><td>' + follow(o, 'f30', 30) + '</td><td>' + follow(o, 'f90', 90) + '</td><td>' + follow(o, 'f180', 180) + '</td><td>' + editBtn('outcomes', o.id) + '</td></tr>'; }).join('');
+  return head('التوظيف والدخل', 'وظيفة أو مشروع منزلي أو عمل حر، مع متابعة بعد 30 و90 و180 يومًا للتأكد من استمرار الدخل.', '<button class="btn primary" type="button" data-act="add" data-ent="outcomes">إضافة نتيجة</button>') + '<div class="table-wrap"><table><thead><tr><th>الكود</th><th>المستفيد</th><th>النوع</th><th>الجهة أو المشروع</th><th>الحي</th><th>البدء</th><th>الدخل الشهري</th><th>30 يومًا</th><th>90 يومًا</th><th>180 يومًا</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody>' + (rows || '<tr><td colspan="11">لا سجلات بعد.</td></tr>') + '</tbody></table></div>' + pagerHtml('outcomes', pg, 'نتيجة');
+}
+function vDemand(){
+  const all = [...craftStats().values()];
+  const top = all.filter(a => a.want > 0).sort((a, b) => b.want - a.want || a.c.name.localeCompare(b.c.name, 'ar')).slice(0, 7);
+  const mx = Math.max(1, ...top.map(a => Math.max(a.want, a.free)));
+  const pairs = '<div class="pair">' + top.map(a => '<div class="pair-row wide" title="' + esc(a.c.name) + ': المهتمون ' + a.want + '، المقاعد الشاغرة ' + a.free + '"><span class="brow-label">' + esc(a.c.name) + '</span><div><div class="bar-row"><span class="bar" style="--r:' + (a.want / mx).toFixed(3) + '"></span><span class="bar-val">' + a.want + '</span></div><div class="bar-row"><span class="bar base" style="--r:' + (a.free / mx).toFixed(3) + '"></span><span class="bar-val">' + a.free + '</span></div></div></div>').join('') + '</div>';
+  const gaps = all.filter(a => a.want && !a.open.length).sort((a, b) => b.want - a.want).slice(0, 3).map(a => '<li><span class="task-main"><span class="task-who">' + pill('طلب بلا برنامج', 'warn') + '<strong>' + esc(a.c.name) + '</strong></span><span class="muted">المهتمون ' + a.want + '، ولا يوجد برنامج قائم أو مخطط</span></span><span class="actions"><button class="btn small" type="button" data-act="add" data-ent="programs" data-craft="' + esc(a.c.name) + '">إضافة برنامج</button><button class="btn small" type="button" data-act="craft-people" data-craft="' + esc(a.c.name) + '">المهتمون</button></span></li>');
+  const seats = [];
+  for (const g of db.programs){ if (g.status === 'منتهٍ' || !free(g)) continue; const cand = db.people.filter(p => wants(p, g.craft) && !enrOf(p.id).some(e => e.program === g.id)).length; if (free(g) > cand) seats.push({g, cand}); }
+  const seatItems = seats.sort((a, b) => (free(b.g) - b.cand) - (free(a.g) - a.cand)).slice(0, Math.min(2, 4 - gaps.length)).map(({g, cand}) => '<li><span class="task-main"><span class="task-who">' + pill('يحتاج مرشحين', 'info') + '<strong>' + esc(g.name) + '</strong></span><span class="muted">الشاغرة ' + fmt(free(g)) + '، والمهتمون غير الملتحقين ' + cand + '</span></span><button class="btn small" type="button" data-act="craft-people" data-craft="' + esc(g.craft) + '">المهتمون</button></li>');
+  const byCat = CATS.map(([full, short]) => ({full, short, cs: all.filter(a => a.c.cat === full)}));
+  const metrics = [['المهتمون (اختيار أول)', a => a.first], ['البرامج المفتوحة', a => a.open.length], ['لديهم دخل', a => a.earning]];
+  const table = '<table class="compact cat-t"><thead><tr><th><span class="sr">المؤشر</span></th>' + byCat.map(c => '<th scope="col" title="' + esc(c.full) + '">' + esc(c.short) + '</th>').join('') + '</tr></thead><tbody>' + metrics.map(([l, f]) => '<tr><th scope="row">' + l + '</th>' + byCat.map(c => '<td class="num">' + c.cs.reduce((n, a) => n + f(a), 0) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  return head('الطلب على الحرف', 'ما يطلبه المستفيدون من حرف ومهارات، مقابل المقاعد الشاغرة في البرامج القائمة والمخططة.')
+  + '<div class="demand"><section class="card"><h2>أعلى الحرف طلبًا</h2><div class="legend-row"><span><i class="sw" style="background:var(--mark)"></i>المهتمون (اختيار أول أو ثانٍ)</span><span><i class="sw" style="background:var(--base)"></i>المقاعد الشاغرة</span></div>' + (top.length ? pairs : '<p class="muted">لم تُسجَّل اهتمامات بعد.</p>') + '</section>'
+  + '<section class="card"><h2>قرارات مقترحة</h2>' + (gaps.length + seatItems.length ? '<ul class="list">' + gaps.join('') + seatItems.join('') + '</ul>' : '<p class="muted">الطلب والمقاعد متوازنان الآن.</p>') + '</section></div>'
+  + '<section class="card"><h2>الحرف حسب الفئة</h2><div class="table-wrap">' + table + '</div></section>';
+}
+function vCrafts(){
+  return head('دليل الحرف', 'الحرف التي يطلبها المستفيدون أو تدرّب عليها الجمعية، وتظهر في النماذج والخريطة والإكسل.', '<button class="btn primary" type="button" data-act="add" data-ent="crafts">إضافة حرفة</button>')
+  + '<div class="toolbar"><label class="field" for="flt-cq">بحث في الحرف<input id="flt-cq" type="search" value="' + esc(filt.cq) + '"></label><div class="field segf" role="group" aria-labelledby="lbl-cat"><span id="lbl-cat">الفئة</span>' + segHtml('flt-cat', [['', 'الكل']].concat(CATS.map(([f, sh]) => [f, sh])), filt.cat, 'الفئة') + '</div></div>'
+  + '<div class="crafts" id="craft-tiles"></div><div id="craft-pager"></div>';
+}
+const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+function craftTiles(){
+  const st = craftStats(), q = norm(filt.cq);
+  const list = db.crafts.filter(c => (!filt.cat || c.cat === filt.cat) && (!q || norm(c.name).includes(q))).sort((a, b) => st.get(b.name).want - st.get(a.name).want || a.name.localeCompare(b.name, 'ar'));
+  const pg = paged('crafts', list, 8);
+  $('#craft-tiles').innerHTML = pg.items.map(c => { const a = st.get(c.name), [lbl, kind] = craftState(a); return '<article class="card craft"><header><h3>' + esc(c.name) + '</h3><span class="tile-tools"><a class="btn small icon" href="' + esc(gsearch(c.name)) + '" target="_blank" rel="noopener noreferrer" aria-label="ابحث عن ' + esc(c.name) + ' في مكة على خرائط Google" title="ابحث في خرائط Google">' + PIN + '</a><button class="btn small icon" type="button" data-act="edit" data-ent="crafts" data-id="' + esc(c.id) + '" aria-label="تعديل ' + esc(c.name) + '" title="تعديل">' + PENCIL + '</button></span></header><div class="craft-meta">' + pill(lbl, kind) + '<span title="تقود عادة إلى ' + esc(c.goal === 'كلاهما' ? 'وظيفة أو دخل مرن' : c.goal) + '">' + esc(c.cat) + '</span></div><div class="nums"><div><b>' + a.want + '</b><span>مهتمون</span></div><div><b>' + a.training + '</b><span>يتدربون</span></div><div><b>' + a.earning + '</b><span>لديهم دخل</span></div></div><div class="actions">' + (a.want ? '<button class="btn small" type="button" data-act="craft-people" data-craft="' + esc(c.name) + '">المهتمون</button>' : '') + (a.open.length ? '' : '<button class="btn small" type="button" data-act="add" data-ent="programs" data-craft="' + esc(c.name) + '">إضافة برنامج</button>') + '</div></article>'; }).join('') || '<p class="muted">لا حرف تطابق البحث.</p>';
+  $('#craft-pager').innerHTML = pagerHtml('crafts', pg, 'حرفة');
+}
+function previewHtml(r){
+  const rows = r.sheets.map(s => '<tr><td>' + s.name + '</td>' + (s.found ? '<td class="num">' + s.add.length + '</td><td class="num">' + s.upd.length + '</td><td class="num">' + s.same + '</td><td class="num">' + s.errs.length + '</td>' : '<td colspan="4">الورقة غير موجودة في الملف</td>') + '</tr>').join('');
+  const errs = r.sheets.flatMap(s => s.errs.map(e => '<li>' + s.name + '، صف ' + e.row + ': ' + esc(e.msg) + '</li>'));
+  const changes = r.sheets.reduce((n, s) => n + s.add.length + s.upd.length, 0) + (r.settings ? 1 : 0);
+  return '<section class="card"><h2>معاينة الاستيراد</h2><p class="muted">' + esc(r.file || '') + (r.settings ? '، ومعايير الشرائح ستتغير' : '') + '</p><div class="table-wrap"><table class="compact"><thead><tr><th>الورقة</th><th>جديد</th><th>تحديث</th><th>بلا تغيير</th><th>مرفوض</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + (errs.length ? '<details open><summary>الصفوف المرفوضة وأسبابها (' + errs.length + ')</summary><ul class="errs">' + errs.slice(0, 40).join('') + '</ul></details>' : '') + '<div class="actions">' + (changes ? '<button class="btn primary" type="button" data-act="apply-import">اعتمد الاستيراد</button>' : '<span class="muted">لا تغييرات للاعتماد.</span>') + '<button class="btn" type="button" data-act="cancel-import">إلغاء</button></div></section>';
+}
+function vExcel(){
+  const fields = SETTINGS.map(([k, l, mn, mx]) => '<label class="field" for="set-' + k + '">' + l + '<input id="set-' + k + '" name="' + k + '" type="number" inputmode="numeric" min="' + mn + '" max="' + mx + '" value="' + esc(S()[k]) + '" required></label>').join('');
+  return head('إكسل والإعدادات', 'هذا نموذج عرض ببيانات وهمية، وتُحفظ تعديلاتك في هذا المتصفح فقط. صدّر ملف إكسل لتحتفظ بنسخة أو تنقلها إلى جهاز آخر.')
+  + '<div class="grid2"><section class="card"><h2>تصدير</h2><p>ملف واحد فيه دليل الحرف والمستفيدون والبرامج والالتحاق والتوظيف والإعدادات وقائمة أحياء مكة، بقوائم منسدلة واتجاه عربي. القالب الفارغ يحمل دليل الحرف أيضًا.</p><div class="actions"><button class="btn primary" type="button" data-act="export">صدّر كل البيانات</button><button class="btn" type="button" data-act="template">نزّل قالبًا فارغًا</button></div></section>'
+  + '<section class="card"><h2>استيراد</h2><p>اختر ملفًا بالقالب نفسه. تظهر معاينة أولًا، ولا يتغير شيء قبل الاعتماد.</p><label class="field" for="xl-file">ملف إكسل بصيغة xlsx<input id="xl-file" type="file" accept=".xlsx"></label></section></div>'
+  + '<div id="import-preview">' + (pending ? previewHtml(pending) : '') + '</div>'
+  + '<div class="grid2"><section class="card"><h2>معايير شرائح الدخل</h2><p class="muted">الحد المانع الافتراضي هو المعلن للضمان الاجتماعي المطوّر (نوفمبر 2026). سقف الدخل المحدود افتراض للعرض تحدده الجمعية.</p><form id="settings-form" class="form-grid" novalidate>' + fields + '<div class="actions"><button class="btn primary" type="submit">احفظ المعايير</button></div></form></section>'
+  + '<section class="card"><h2>البيانات التجريبية والخريطة</h2><p>يمسح كل ما في هذا المتصفح ويعيد الأمثلة الأصلية.</p><div class="actions"><button class="btn danger" type="button" data-act="reset">أعد البيانات التجريبية</button></div><p class="muted">حدود أحياء مكة المكرمة (' + GEO.d.length + ' حيًا) من مشروع ' + esc(GEO.src) + '، مبسّطة للعرض.</p></section></div>';
+}
+
+/* ---------- map page ---------- */
+const METRICS = {people: ['عدد المستفيدين', () => true], below: ['دون الحد المانع', below], training: ['في التدريب الآن', inTraining], income: ['لديهم دخل الآن', hasIncome]};
+function districtStats(){
+  const st = new Map(), f = METRICS[mapState.metric][1], off = new Map(), c = mapState.craft;
+  for (const p of db.people){
+    if (c && !wants(p, c)) continue;
+    const n = findDistrict(p.district);
+    if (!n){ off.set(p.district, (off.get(p.district) || 0) + 1); continue; }
+    const s = st.get(n) || {people: 0, below: 0, training: 0, income: 0, v: 0};
+    s.people++; if (below(p)) s.below++; if (inTraining(p)) s.training++; if (hasIncome(p)) s.income++; if (f(p)) s.v++;
+    st.set(n, s);
+  }
+  return {st, off};
+}
+const binOf = v => v <= 0 ? 0 : v <= 2 ? 1 : v <= 4 ? 2 : v <= 6 ? 3 : 4;
+function mapPins(){
+  const pins = [], c = mapState.craft;
+  const place = (p, loc, dist) => { const xy = locXY(loc); if (xy){ p.x = xy[0]; p.y = xy[1]; p.exact = true; p.n = dist || districtAt(xy[0], xy[1]) || ''; return true; } const n = findDistrict(dist); if (!n) return false; p.n = n; p.exact = false; return true; };
+  if (mapState.showP) for (const g of db.programs){ if (c && g.craft !== c) continue; const p = {kind: 'p', key: 'p:' + g.id, title: g.name, sub: 'مقر تدريب، ' + g.status}; if (place(p, g.loc, g.district)) pins.push(p); }
+  if (mapState.showE){
+    const groups = new Map();
+    for (const o of db.outcomes){ if (!o.employer || o.type === 'مشروع منزلي' || (c && o.craft !== c)) continue; const where = o.loc || findDistrict(o.district); if (!where) continue; const key = 'e:' + o.employer + '|' + where; if (!groups.has(key)){ const p = {kind: 'e', key, title: o.employer, items: []}; if (!place(p, o.loc, o.district)) continue; groups.set(key, p); } groups.get(key).items.push(o); }
+    for (const gr of groups.values()){ const live = gr.items.filter(o => !stopped(o)).length; gr.sub = 'جهة توظيف، مستفيدون يعملون فيها: ' + small(live); pins.push(gr); }
+  }
+  // pins without an exact location sit in a row above the district label; offsets are screen pixels
+  const perD = new Map();
+  for (const p of pins) if (!p.exact){ const arr = perD.get(p.n) || []; arr.push(p); perD.set(p.n, arr); } else { p.dx = 0; p.dy = 0; }
+  for (const [n, arr] of perD){ const cc = GEO.d[DKEY.get(norm(n))].c; arr.forEach((p, i) => { p.x = cc[0]; p.y = cc[1]; p.dx = (i - (arr.length - 1) / 2) * 24; p.dy = -6; }); }
+  return pins.sort((a, b) => (a.exact ? 1 : 0) - (b.exact ? 1 : 0));
+}
+function vMap(){
+  const chip = (id, on, glyph, label) => '<label class="chip' + (on ? ' on' : '') + '"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '>' + glyph + label + '</label>';
+  return head('الخريطة', 'أحياء مكة المكرمة ملونة حسب مدخلاتنا، مع مقرات التدريب وجهات التوظيف. اضغط على حي أو دبوس لعرض تفاصيله.')
+  + '<div class="map-page"><section class="card map-card"><div class="map-wrap" id="map-wrap"><svg id="map" role="group" aria-label="خريطة أحياء مكة المكرمة"></svg>'
+  + '<div class="hud hud-top"><div class="glass">' + segHtml('map-metric', Object.entries(METRICS).map(([k, [l]]) => [k, l]), mapState.metric, 'لون الأحياء حسب') + '</div>'
+  + '<label class="glass hud-craft" for="map-craft"><span class="sr">الحرفة</span><select id="map-craft"><option value="">كل الحرف</option>' + [...new Set(db.people.flatMap(p => [p.craft, p.craft2]).concat(db.programs.map(g => g.craft)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar')).map(n => '<option' + (n === mapState.craft ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select></label>'
+  + '<div class="glass layers" role="group" aria-label="الطبقات">' + chip('lay-p', mapState.showP, '<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="6" fill="var(--amber)" stroke="var(--surface)" stroke-width="1.5"/></svg>', 'مقرات التدريب') + chip('lay-e', mapState.showE, '<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" fill="var(--pin2)" stroke="var(--surface)" stroke-width="1.5"/></svg>', 'جهات التوظيف') + '</div></div>'
+  + '<div class="hud hud-zoom glass"><button type="button" data-act="zoom" data-z="in" aria-label="تكبير">+</button><button type="button" data-act="zoom" data-z="out" aria-label="تصغير">−</button><button type="button" data-act="zoom" data-z="fit" aria-label="ملاءمة الخريطة" title="ملاءمة"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
+  + '<div class="hud hud-legend glass"><span class="ramp" aria-hidden="true"><span style="background:var(--r0)"></span><span style="background:var(--r1)"></span><span style="background:var(--r2)"></span><span style="background:var(--r3)"></span><span style="background:var(--r4)"></span></span><span class="ramp-lab"><span>لا يوجد</span><span>1–2</span><span>3–4</span><span>5–6</span><span>7+</span></span></div>'
+  + '<div id="map-tip" class="glass" hidden></div></div></section>'
+  + '<aside class="card map-side" id="map-side" aria-live="polite"></aside></div>';
+}
+function drawMap(){
+  const svg = $('#map'); if (!svg) return;
+  const {st} = districtStats(), pins = mapPins(), sel = mapState.sel;
+  let h = '<g>';
+  GEO.d.forEach((d, i) => {
+    const s = st.get(d.n), v = s ? s.v : 0, b = binOf(v), on = sel && sel.type === 'd' && sel.n === d.n;
+    h += '<path class="d' + (on ? ' on' : '') + '" d="' + d.path + '" fill="var(--r' + b + ')" data-i="' + i + '"' + (s ? ' tabindex="0" role="button" aria-label="' + esc(d.n + ': ' + small(v)) + '"' : '') + '></path>';
+  });
+  h += '</g><g id="map-labels">';
+  for (const [n] of st){ const d = GEO.d[DKEY.get(norm(n))]; h += '<text class="lab" x="' + d.c[0] + '" y="' + d.c[1] + '" data-y="' + d.c[1] + '">' + esc(n) + '</text>'; }
+  h += '</g><g id="map-pins">';
+  for (const p of pins){
+    const on = sel && sel.type === 'pin' && sel.key === p.key;
+    const face = p.kind === 'p' ? '<circle class="ring" r="9"></circle><circle class="face" r="6.5"></circle>' : '<rect class="ring" x="-7" y="-7" width="14" height="14" transform="rotate(45)"></rect><rect class="face" x="-4.8" y="-4.8" width="9.6" height="9.6" transform="rotate(45)"></rect>';
+    h += '<g class="pin ' + p.kind + (on ? ' on' : '') + '" data-pin="' + esc(p.key) + '" data-x="' + p.x + '" data-y="' + p.y + '" data-dx="' + p.dx + '" data-dy="' + p.dy + '" tabindex="0" role="button" aria-label="' + esc(p.title + '، ' + p.sub) + '"><circle class="hit" r="13"></circle>' + face + '</g>';
+  }
+  h += '</g>';
+  svg.innerHTML = h;
+  svg._pins = new Map(pins.map(p => [p.key, p]));
+  if (!mapState.vb) mapState.vb = fitBox();
+  setVB(mapState.vb);
+  drawSide();
+}
+function fitBox(){
+  const {st} = districtStats(), names = [...st.keys()], pts = [];
+  for (const p of mapPins()){ if (p.n) names.push(p.n); if (p.exact) pts.push([p.x, p.y]); }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const use = names.length ? names : DNAMES;
+  for (const n of use){ const b = GEO.d[DKEY.get(norm(n))].box; x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
+  for (const [x, y] of pts){ x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  const wrap = $('#map-wrap'), W = wrap ? wrap.clientWidth : 0, H = wrap ? wrap.clientHeight : 0;
+  const hud = wrap && wrap.querySelector('.hud-top'), top = hud ? hud.getBoundingClientRect().bottom - wrap.getBoundingClientRect().top + 10 : 16, bot = 62, side = 24;
+  if (W > 200 && H - top - bot > 120){
+    const dw = Math.max(x1 - x0, 60), dh = Math.max(y1 - y0, 60), s = Math.min((W - 2 * side) / dw, (H - top - bot) / dh);
+    return {x: (x0 + x1) / 2 - W / 2 / s, y: (y0 + y1) / 2 - (top + (H - top - bot) / 2) / s, w: W / s, h: H / s};
+  }
+  const pw = (x1 - x0) * .08 + 20, ph = (y1 - y0) * .08 + 20;
+  return {x: x0 - pw, y: y0 - ph, w: x1 - x0 + 2 * pw, h: y1 - y0 + 2 * ph};
+}
+function setVB(vb){
+  const svg = $('#map'); if (!svg) return;
+  const cw = svg.clientWidth || 600, ch = svg.clientHeight || 400, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+  let w = vb.w, h = vb.h;
+  if (w / h > cw / ch) h = w * ch / cw; else w = h * cw / ch;
+  w = Math.min(Math.max(w, 300), 60000); h = w * ch / cw;
+  mapState.vb = {x: cx - w / 2, y: cy - h / 2, w, h};
+  svg.setAttribute('viewBox', [mapState.vb.x, mapState.vb.y, w, h].map(v => v.toFixed(1)).join(' '));
+  const s = w / cw;
+  svg.querySelectorAll('#map-labels text').forEach(t => { t.setAttribute('font-size', (12 * s).toFixed(2)); t.setAttribute('stroke-width', (3.5 * s).toFixed(2)); t.setAttribute('y', (+t.dataset.y + 16 * s).toFixed(1)); });
+  svg.querySelectorAll('#map-pins .pin').forEach(g => g.setAttribute('transform', 'translate(' + (+g.dataset.x + g.dataset.dx * s).toFixed(1) + ' ' + (+g.dataset.y + g.dataset.dy * s).toFixed(1) + ') scale(' + s.toFixed(3) + ')'));
+}
+function zoomAt(f, px, py){
+  const svg = $('#map'), vb = mapState.vb, cw = svg.clientWidth, ch = svg.clientHeight;
+  if (px == null){ px = cw / 2; py = ch / 2; }
+  const s = vb.w / cw, ux = vb.x + px * s, uy = vb.y + py * s;
+  const w = vb.w * f, h = vb.h * f;
+  setVB({x: ux - px * s * f, y: uy - py * s * f, w, h});
+}
+function drawSide(){
+  const side = $('#map-side'); if (!side) return;
+  const {st, off} = districtStats(), sel = mapState.sel, mname = METRICS[mapState.metric][0], cnote = mapState.craft ? '<p class="muted">الأعداد لمن يطلب حرفة «' + esc(mapState.craft) + '» فقط.</p>' : '';
+  let h = mapState.placing ? '<div class="place-note" role="status"><strong>انقر على الموقع في الخريطة</strong><span>' + esc(mapState.placing.title) + '</span><span><button class="btn small" type="button" data-act="place-cancel">إلغاء</button></span></div>' : '';
+  const ph = h;
+  if (sel && sel.type === 'd'){
+    const s = st.get(sel.n) || {people: 0, below: 0, training: 0, income: 0};
+    const cf = x => !mapState.craft || x.craft === mapState.craft, progsHere = db.programs.filter(g => cf(g) && findDistrict(g.district) === sel.n), emp = [...new Set(db.outcomes.filter(o => cf(o) && o.type !== 'مشروع منزلي' && findDistrict(o.district) === sel.n && o.employer).map(o => o.employer))];
+    h += '<div class="card-head"><h2>حي ' + esc(sel.n) + '</h2><button class="btn small" type="button" data-act="map-clear">إلغاء التحديد</button></div>' + cnote
+      + '<dl class="kv"><dt>المستفيدون</dt><dd>' + small(s.people) + '</dd><dt>دون الحد المانع</dt><dd>' + small(s.below) + '</dd><dt>في التدريب الآن</dt><dd>' + small(s.training) + '</dd><dt>لديهم دخل الآن</dt><dd>' + small(s.income) + '</dd></dl>'
+      + '<h3>مقرات التدريب</h3>' + (progsHere.length ? '<ul class="list">' + progsHere.map(g => '<li><span>' + esc(g.name) + '<br><span class="muted">' + esc(g.status) + '، ' + fmt(taken(g)) + ' من ' + fmt(g.seats) + '</span></span>' + editBtn('programs', g.id) + '</li>').join('') + '</ul>' : '<p class="muted">لا يوجد.</p>')
+      + '<h3>جهات التوظيف</h3>' + (emp.length ? '<ul class="list">' + emp.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>' : '<p class="muted">لا يوجد.</p>')
+      + '<div class="actions">' + (s.people ? '<button class="btn small primary" type="button" data-act="district-people" data-n="' + esc(sel.n) + '">عرض المستفيدين</button>' : '') + '<button class="btn small" type="button" data-act="add" data-ent="people" data-district="' + esc(sel.n) + '">أضف مستفيدًا هنا</button><button class="btn small" type="button" data-act="add" data-ent="programs" data-district="' + esc(sel.n) + '">أضف مقر تدريب هنا</button></div>';
+  } else if (sel && sel.type === 'pin'){
+    const svg = $('#map'), p = svg && svg._pins && svg._pins.get(sel.key);
+    const locBlock = (loc, q, kind, key, title) => '<div class="loc-line">' + (loc ? pill('موقع دقيق', 'good') : pill('تقريبي: وسط الحي', 'neu')) + '<a class="btn small" href="' + esc(gmaps(loc, q)) + '" target="_blank" rel="noopener noreferrer">افتح في خرائط Google</a><button class="btn small" type="button" data-act="place" data-kind="' + kind + '" data-key="' + esc(key) + '" data-title="' + esc(title) + '">' + (loc ? 'غيّر الموقع بالنقر' : 'حدد الموقع بالنقر') + '</button></div>';
+    if (p && p.kind === 'p'){
+      const g = byId('programs', sel.key.slice(2));
+      h += '<div class="card-head"><h2>' + esc(g.name) + '</h2><button class="btn small" type="button" data-act="map-clear">رجوع</button></div><p class="muted">مقر تدريب' + (p.n ? ' في حي ' + esc(p.n) : '') + '</p>' + locBlock(g.loc, g.partner + ' ' + (g.district || '') + ' مكة المكرمة', 'p', sel.key, g.name) + seatRow(g) + '<div class="tags"><span class="tag">' + esc(g.craft) + '</span><span class="tag">' + esc(g.partner || 'الجهة غير محددة') + '</span><span class="tag">' + esc(g.mode) + '</span></div><div class="actions">' + editBtn('programs', g.id) + '</div>';
+    } else if (p){
+      const live = p.items.filter(o => !stopped(o)), loc = p.items[0].loc;
+      h += '<div class="card-head"><h2>' + esc(p.title) + '</h2><button class="btn small" type="button" data-act="map-clear">رجوع</button></div><p class="muted">جهة توظيف' + (p.n ? ' في حي ' + esc(p.n) : '') + '</p>' + locBlock(loc, p.title + ' ' + (p.n || '') + ' مكة المكرمة', 'e', sel.key, p.title) + '<dl class="kv"><dt>مستفيدون يعملون فيها</dt><dd>' + small(live.length) + '</dd><dt>توقفوا</dt><dd>' + small(p.items.length - live.length) + '</dd><dt>الحرفة</dt><dd>' + esc([...new Set(p.items.map(o => o.craft).filter(Boolean))].join('، ') || 'غير محددة') + '</dd><dt>نوع الدخل</dt><dd>' + esc([...new Set(p.items.map(o => o.type))].join('، ')) + '</dd></dl>';
+    } else mapState.sel = null;
+  }
+  if (h === ph){
+    const rows = [...st.entries()].sort((a, b) => b[1].v - a[1].v || a[0].localeCompare(b[0], 'ar'));
+    const remote = mapState.craft ? db.programs.filter(g => g.craft === mapState.craft && g.status !== 'منتهٍ' && !g.loc && !findDistrict(g.district)) : [];
+    h += '<h2>الأحياء حسب «' + mname + '»</h2>' + cnote + (mapState.craft ? '<p><a class="btn small" href="' + esc(gsearch(mapState.craft)) + '" target="_blank" rel="noopener noreferrer">ابحث عن «' + esc(mapState.craft) + '» في مكة على خرائط Google</a></p>' : '') + (remote.length ? '<p class="muted">برامج بلا مقر على الخريطة: ' + esc(remote.map(g => g.name + ' (' + g.mode + ')').join('، ')) + '</p>' : '') + '<ul class="drows">' + rows.map(([n, s]) => '<li><button type="button" data-act="map-sel" data-n="' + esc(n) + '"><span>' + esc(n) + '</span><b>' + small(s.v) + '</b></button></li>').join('') + '</ul>'
+      + '<p class="muted">تُعرض الأعداد الأقل من 3 هكذا حتى لا تدل على أسرة بعينها. الخريطة على مستوى الحي، بلا عناوين منازل.</p>'
+      + (off.size ? '<p class="form-error">أحياء غير موجودة على الخريطة: ' + esc([...off.entries()].map(([n, c]) => n + ' (' + c + ')').join('، ')) + '. صحّح اسم الحي في سجل المستفيد.</p>' : '');
+  }
+  side.innerHTML = h;
+}
+function placeAt(x, y){
+  const pl = mapState.placing; if (!pl) return;
+  const [lat, lng] = toLL(x, y), loc = fmtLoc(lat, lng), dist = districtAt(x, y);
+  if (!dist) return toast('اختر نقطة داخل حدود أحياء مكة.', true);
+  if (pl.kind === 'p'){ const g = byId('programs', pl.key.slice(2)); g.loc = loc; g.district = dist; mapState.sel = {type: 'pin', key: pl.key}; }
+  else { const pin = $('#map')._pins.get(pl.key); for (const o of (pin ? pin.items : [])){ o.loc = loc; o.district = dist; } mapState.sel = {type: 'pin', key: 'e:' + (pin ? pin.title : '') + '|' + loc}; }
+  mapState.placing = null; $('#map-wrap').classList.remove('placing'); save(); drawMap(); toast('حُدد الموقع في حي ' + dist + '.');
+}
+function selectMap(sel){ mapState.sel = sel; drawMap(); }
+function mapTip(e, target){
+  const tip = $('#map-tip'), wrap = $('#map-wrap'); if (!tip || !wrap) return;
+  if (!target){ tip.hidden = true; return; }
+  const {st} = districtStats();
+  let title, sub;
+  if (target.dataset.pin){ const p = $('#map')._pins.get(target.dataset.pin); if (!p) return; title = p.title; sub = p.sub; }
+  else { const d = GEO.d[+target.dataset.i], s = st.get(d.n); title = 'حي ' + d.n; sub = s ? METRICS[mapState.metric][0] + ': ' + small(s.v) : 'لا مدخلات في هذا الحي'; }
+  tip.replaceChildren(Object.assign(document.createElement('b'), {textContent: title}), document.createTextNode(sub));
+  tip.hidden = false;
+  const r = wrap.getBoundingClientRect(); let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+  x = Math.min(x, r.width - tip.offsetWidth - 6); y = Math.min(y, r.height - tip.offsetHeight - 6);
+  tip.style.left = Math.max(6, x) + 'px'; tip.style.top = Math.max(6, y) + 'px';
+}
+let drag = null;
+function bindMap(){
+  const wrap = $('#map-wrap'); if (!wrap) return;
+  wrap.addEventListener('pointerdown', e => { if (e.button !== 0 || e.target.closest('.hud')) return; drag = {x: e.clientX, y: e.clientY, vb: {...mapState.vb}, moved: false, target: e.target.closest('[data-pin],[data-i]')}; });
+  wrap.addEventListener('pointermove', e => {
+    if (drag){
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) > 5){ drag.moved = true; wrap.classList.add('drag'); $('#map-tip').hidden = true; }
+      if (drag.moved){ const s = drag.vb.w / $('#map').clientWidth; setVB({x: drag.vb.x - dx * s, y: drag.vb.y - dy * s, w: drag.vb.w, h: drag.vb.h}); }
+      return;
+    }
+    if (e.pointerType === 'mouse') mapTip(e, e.target.closest('[data-pin],[data-i]'));
+  });
+  const end = e => {
+    if (!drag) return;
+    const d = drag; drag = null; wrap.classList.remove('drag');
+    if (d.moved || e.type === 'pointercancel') return;
+    if (mapState.placing){ const r = $('#map').getBoundingClientRect(), sc = mapState.vb.w / r.width; placeAt(mapState.vb.x + (e.clientX - r.left) * sc, mapState.vb.y + (e.clientY - r.top) * sc); return; }
+    const t = d.target;
+    if (!t) return selectMap(null);
+    if (t.dataset.pin) return selectMap({type: 'pin', key: t.dataset.pin});
+    selectMap({type: 'd', n: GEO.d[+t.dataset.i].n});
+  };
+  wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
+  wrap.addEventListener('pointerleave', () => { $('#map-tip').hidden = true; });
+  wrap.addEventListener('wheel', e => { e.preventDefault(); const r = $('#map').getBoundingClientRect(); zoomAt(e.deltaY > 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+  wrap.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest('[data-pin],[data-i]'); if (!t) return;
+    e.preventDefault();
+    if (t.dataset.pin) selectMap({type: 'pin', key: t.dataset.pin}); else selectMap({type: 'd', n: GEO.d[+t.dataset.i].n});
+  });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (mapState.vb && $('#map')) setVB(mapState.vb); }).observe(wrap);
+}
+
+/* ---------- render & routing ---------- */
+function rail(){
+  const A = alerts(), n = A.filter(a => a.sev !== 'info').length, crit = A.some(a => a.sev === 'crit'); let g = '', h = '';
+  for (const p of PAGES){ if (p.g !== g){ g = p.g; h += '<h2>' + g + '</h2>'; } h += '<button type="button" data-act="nav" data-v="' + p.k + '"' + (p.k === view ? ' aria-current="page"' : '') + '>' + navIcon(p.k) + '<span class="lbl">' + p.l + '</span>' + (p.k === 'tasks' && n ? '<span class="count ' + (crit ? 'crit' : 'warn') + '" aria-label="مهام عاجلة ومهمة: ' + n + '">' + n + '</span>' : '') + '</button>'; }
+  $('#rail').innerHTML = h;
+}
+function render(){
+  rail();
+  $('#view').innerHTML = ({summary: vSummary, map: vMap, impact: vImpact, demand: vDemand, tasks: vTasks, people: vPeople, crafts: vCrafts, programs: vPrograms, training: vTraining, outcomes: vOutcomes, excel: vExcel})[view]();
+  if (view === 'people') peopleRows();
+  if (view === 'crafts') craftTiles();
+  if (view === 'map'){ bindMap(); drawMap(); }
+  syncSeg();
+  const i = DASH.indexOf(view); $('#present-pos').textContent = i >= 0 ? (PAGES.find(p => p.k === view).l + '، ' + (i + 1) + ' من ' + DASH.length) : '';
+}
+function go(v){
+  if (!PAGES.some(p => p.k === v)) v = 'summary';
+  view = v; try { if (location.hash.slice(1) !== v) location.hash = v; } catch {}
+  render(); $('#main').scrollTop = 0; window.scrollTo(0, 0);
+  const cur = $('#rail [aria-current="page"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+function step(d){ const i = DASH.indexOf(view), j = i < 0 ? 0 : Math.min(DASH.length - 1, Math.max(0, i + d)); if (j !== i) go(DASH[j]); }
+async function present(on){
+  document.body.classList.toggle('present', on);
+  if (on){ if (!DASH.includes(view)) go(DASH[0]); else render(); try { await document.documentElement.requestFullscreen(); } catch {} }
+  else { try { if (document.fullscreenElement) await document.exitFullscreen(); } catch {} render(); }
+}
+
+/* ---------- dialogs: record form and person file ---------- */
+function showDialog(title, body, foot){ $('#dlg-title').textContent = title; $('#dlg-body').innerHTML = body; $('#dlg-foot').innerHTML = foot; const d = $('#dlg'); if (!d.open) d.showModal(); d.scrollTop = 0; syncSeg(d); }
+function control(ent, f, val){
+  const id = 'f-' + ent + '-' + f.k, req = f.req ? ' required' : '';
+  if (f.t === 'select') return '<select id="' + id + '" name="' + f.k + '"' + req + '>' + (f.req ? '' : '<option value=""></option>') + f.opts.map(o => '<option' + (o === val ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+  if (f.t === 'ref') return '<select id="' + id + '" name="' + f.k + '"' + req + '><option value="">اختر</option>' + db[f.ref].map(r => '<option value="' + esc(r.id) + '"' + (r.id === val ? ' selected' : '') + '>' + esc(r.name) + ' (' + esc(r.id) + ')' + '</option>').join('') + '</select>';
+  if (f.t === 'number') return '<input id="' + id + '" name="' + f.k + '" type="number" inputmode="numeric" min="' + (f.min ?? 0) + '" max="' + (f.max ?? '') + '" value="' + esc(val ?? '') + '"' + req + '>';
+  if (f.t === 'date') return '<input id="' + id + '" name="' + f.k + '" type="date" value="' + esc(val ?? '') + '"' + req + '>';
+  if (f.t === 'craft') return '<input id="' + id + '" name="' + f.k + '" type="text" list="dl-crafts" autocomplete="off" placeholder="اكتب أول حروف الحرفة" value="' + esc(val ?? '') + '"' + req + '>';
+  if (f.t === 'loc') return '<input id="' + id + '" name="' + f.k + '" type="text" class="ltr" inputmode="url" autocomplete="off" placeholder="21.4225, 39.8262" value="' + esc(val ?? '') + '">';
+  if (f.t === 'district') return '<input id="' + id + '" name="' + f.k + '" type="text" list="dl-districts" autocomplete="off" placeholder="اكتب أول حروف الحي" value="' + esc(val ?? '') + '"' + req + '>';
+  return '<input id="' + id + '" name="' + f.k + '" type="text" maxlength="' + (f.max || 80) + '" value="' + esc(val ?? '') + '"' + req + '>';
+}
+const DEFAULTS = {crafts: () => ({cat: filt.cat || CATN[0], goal: 'كلاهما'}), people: () => ({family: 1, income: 0, registered: TODAY}), programs: () => ({status: 'مخطط', seats: 10}), enrolls: () => ({status: 'مرشّح', certificate: 'لا', date: TODAY}), outcomes: () => ({start: TODAY})};
+function openForm(ent, id, preset){
+  const sc = SCHEMA[ent], rec = id ? byId(ent, id) : Object.assign(DEFAULTS[ent](), preset || {});
+  if (!rec) return;
+  const fields = sc.fields.filter(f => f.t !== 'id').map(f => {
+    const lab = f.l + (f.req ? ' *' : '');
+    if (f.t === 'select' && f.opts.length <= 4){
+      const opts = (f.req ? [] : [['', f.opts === FOLLOW ? 'لم تُسجَّل' : 'غير محدد']]).concat(f.opts.map(o => [o, o]));
+      const cur = rec[f.k] || (f.req ? f.opts[0] : '');
+      return '<div class="field' + (opts.length > 3 ? ' wide' : '') + '" role="group" aria-labelledby="lbl-' + ent + '-' + f.k + '"><span id="lbl-' + ent + '-' + f.k + '">' + lab + '</span>' + segHtml(f.k, opts, cur, f.l, 'f-' + ent + '-' + f.k) + '</div>';
+    }
+    return '<label class="field" for="f-' + ent + '-' + f.k + '">' + lab + control(ent, f, rec[f.k]) + '</label>';
+  }).join('');
+  showDialog((id ? 'تعديل ' : 'إضافة ') + sc.one + (id ? ' (' + id + ')' : ''),
+    '<form id="rec-form" data-ent="' + ent + '" data-id="' + esc(id || '') + '" novalidate><div class="form-grid">' + fields + '</div><datalist id="dl-crafts">' + db.crafts.map(c => '<option value="' + esc(c.name) + '"></option>').join('') + '</datalist><datalist id="dl-districts">' + DNAMES.map(d => '<option value="' + esc(d) + '"></option>').join('') + '</datalist></form><p class="form-error" id="form-error" role="alert" hidden></p>',
+    '<button class="btn primary" type="submit" form="rec-form">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button>' + (id ? '<button class="btn danger" type="button" data-act="del" data-ent="' + ent + '" data-id="' + esc(id) + '" style="margin-inline-start:auto">حذف</button>' : ''));
+}
+function viewPerson(id){
+  const p = byId('people', id); if (!p) return;
+  const t = threshold(p), inc = +p.income || 0, sg = suggest(p);
+  const facts = [['الحي', p.district], ['العمر', p.age], ['الجنس', p.gender], ['المؤهل', p.edu], ['الهدف', p.goal], ['الحرفة المطلوبة', p.craft], ['حرفة ثانية', p.craft2], ['العائق', p.barrier], ['المنسّق', p.coordinator], ['تاريخ التسجيل', p.registered]].map(([l, v]) => '<div><dt>' + l + '</dt><dd>' + esc(v === '' || v == null ? 'غير محدد' : v) + '</dd></div>').join('');
+  const es = enrOf(id).map(e => { const g = byId('programs', e.program); return '<li><span>' + esc(g ? g.name : e.program) + '<br><span class="muted">' + esc(e.status) + (e.attendance === '' ? '' : '، حضور ' + L(fmt(e.attendance) + '%')) + '</span></span>' + editBtn('enrolls', e.id) + '</li>'; }).join('');
+  const os = outOf(id).map(o => '<li><span>' + esc(o.type) + ': ' + esc(o.employer) + '<br><span class="muted">' + fmt(o.income) + ' ريال شهريًا منذ ' + L(esc(o.start)) + (stopped(o) ? '، توقف' : '') + '</span></span>' + editBtn('outcomes', o.id) + '</li>').join('');
+  const sug = sg.map(x => '<li><span><strong>' + esc(x.g.name) + '</strong><br><span class="muted">' + esc(x.why.join('، ')) + '</span></span><button class="btn small" type="button" data-act="nominate" data-id="' + esc(id) + '" data-prog="' + esc(x.g.id) + '">رشّح</button></li>').join('');
+  showDialog(p.name + ' (' + p.id + ')',
+    '<div class="actions">' + bandPill(p) + stagePill(p) + '</div>'
+    + '<div class="calc"><div><small>دخل الأسرة</small><b>' + fmt(inc) + '</b> ريال</div><div><small>الحد المانع لأسرة من ' + fmt(p.family) + '</small><b>' + fmt(t) + '</b> ريال</div><div><small>الفجوة الشهرية</small><b>' + fmt(Math.max(0, t - inc)) + '</b> ريال</div></div>'
+    + '<dl class="facts">' + facts + '</dl>'
+    + '<section><h3>برامج مقترحة</h3><p class="muted">اقتراح يساعد المنسّق، والقرار له وللمستفيد.</p>' + (sug ? '<ul class="list">' + sug + '</ul>' : '<p class="muted">لا برنامج مفتوحًا يطابق الهدف والاهتمام الآن.</p>') + '</section>'
+    + '<section><h3>التدريب</h3>' + (es ? '<ul class="list">' + es + '</ul>' : '<p class="muted">لا التحاق بعد.</p>') + '</section>'
+    + '<section><h3>التوظيف والدخل</h3>' + (os ? '<ul class="list">' + os + '</ul>' : '<p class="muted">لا نتيجة مسجلة بعد.</p>') + '</section>',
+    '<button class="btn primary" type="button" data-act="edit" data-ent="people" data-id="' + esc(id) + '">تعديل البيانات</button><button class="btn" type="button" data-act="add" data-ent="enrolls" data-person="' + esc(id) + '">إضافة التحاق</button><button class="btn" type="button" data-act="add" data-ent="outcomes" data-person="' + esc(id) + '">إضافة نتيجة</button>');
+}
+
+function showMeanings(){
+  const rows = [['crit', 'عاجل', 'متابعة متأخرة أكثر من أسبوع، أسرة بلا دخل، دخل توقف، حضور أقل من 50%.'], ['warn', 'يحتاج انتباه', 'متابعة مستحقة، حضور أقل من 60%، أسرة دون الحد المانع، مستفيد لم يُقيَّم.'], ['good', 'يسير جيدًا', 'دخل مستمر، تدريب مكتمل، برنامج قائم.'], ['info', 'قيد التنفيذ', 'في التدريب، برنامج مخطط، دخل محدود، اقتراح ترشيح.'], ['neu', 'محايد', 'برنامج منتهٍ، مرشّح لم يبدأ، دخل فوق السقف.']];
+  showDialog('معاني الألوان',
+    '<p class="muted">لكل لون معنى واحد في كل الصفحات، ومعه أيقونة وكلمة حتى لا يُعتمد على اللون وحده.</p><ul class="meaning">' + rows.map(([k, l, d]) => '<li>' + pill(l, k) + '<span>' + d + '</span></li>').join('') + '</ul>'
+    + '<section><h3>مراحل الرحلة</h3><p class="muted">كلما تقدّم المستفيد غمق اللون وامتلأت العلامات.</p><div class="actions">' + STAGES.map((_, i) => stageTag(i)).join('') + '</div></section>'
+    + '<section><h3>ألوان الخريطة</h3><p class="muted">كلما زاد العدد في الحي غمق لونه.</p><div style="max-inline-size:320px"><span class="ramp"><span style="background:var(--r0)"></span><span style="background:var(--r1)"></span><span style="background:var(--r2)"></span><span style="background:var(--r3)"></span><span style="background:var(--r4)"></span></span><span class="ramp-lab"><span>لا يوجد</span><span>1–2</span><span>3–4</span><span>5–6</span><span>7+</span></span></div></section>',
+    '<button class="btn primary" type="button" data-act="close">فهمت</button>');
+}
+
+/* ---------- validation shared by forms and Excel import ---------- */
+function toNum(v){ if (typeof v === 'number') return Number.isFinite(v) ? v : null; const s = latin(String(v)).replace(/[٬,\s]/g, '').replace('٫', '.'); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; }
+function okDate(y, m, d){
+  if (y >= 1300 && y <= 1500) return {ok: 0, msg: 'يبدو تاريخًا هجريًا؛ حوّله إلى ميلادي'};
+  const t = new Date(Date.UTC(y, m - 1, d));
+  if (y < 1950 || y > 2100 || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return {ok: 0, msg: 'تاريخ غير صالح'};
+  return {ok: 1, v: y + '-' + pad(m) + '-' + pad(d)};
+}
+function toDate(v){
+  if (v instanceof Date) return isNaN(v) ? {ok: 0, msg: 'تاريخ غير صالح'} : okDate(v.getUTCFullYear(), v.getUTCMonth() + 1, v.getUTCDate());
+  if (typeof v === 'number'){ if (v > 20000 && v < 80000){ const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); return okDate(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); } return {ok: 0, msg: 'تاريخ غير صالح'}; }
+  const s = latin(String(v)).trim(); let m;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))) return okDate(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))) return okDate(+m[3], +m[2], +m[1]);
+  return {ok: 0, msg: 'اكتب التاريخ بصيغة 2026-01-31'};
+}
+function coerce(ent, raw, ids, cmap){
+  const rec = {}, errs = [];
+  for (const f of SCHEMA[ent].fields){
+    if (f.t === 'id') continue;
+    let v = raw[f.k]; if (typeof v === 'string') v = v.trim();
+    if (v === undefined || v === null || v === ''){ if (f.req) errs.push('«' + f.l + '» مطلوب'); rec[f.k] = ''; continue; }
+    if (f.t === 'number'){ const n = toNum(v); if (n === null || n < (f.min ?? 0) || (f.max != null && n > f.max)) errs.push('«' + f.l + '»: رقم بين ' + (f.min ?? 0) + ' و' + f.max); else rec[f.k] = n; }
+    else if (f.t === 'date'){ const d = toDate(v); if (d.ok) rec[f.k] = d.v; else errs.push('«' + f.l + '»: ' + d.msg); }
+    else if (f.t === 'select'){ const o = f.opts.find(o => norm(o) === norm(v)); if (o) rec[f.k] = o; else errs.push('«' + f.l + '»: القيمة «' + v + '» ليست من القائمة'); }
+    else if (f.t === 'district'){ const n = findDistrict(v); if (n) rec[f.k] = n; else errs.push('«' + f.l + '»: «' + v + '» ليس من أحياء مكة في القائمة'); }
+    else if (f.t === 'craft'){ const n = (cmap || liveCraftMap()).get(norm(v)); if (n) rec[f.k] = n; else errs.push('«' + f.l + '»: «' + v + '» ليست في دليل الحرف. أضفها في دليل الحرف أولًا'); }
+    else if (f.t === 'loc'){ const r = parseLoc(v); if (r.ok) rec[f.k] = r.v; else errs.push('«' + f.l + '»: ' + r.msg); }
+    else if (f.t === 'ref'){ const id = String(v).trim().toUpperCase(); if (ids ? ids[f.ref].has(id) : byId(f.ref, id)) rec[f.k] = id; else errs.push('«' + f.l + '»: الكود ' + id + ' غير موجود'); }
+    else rec[f.k] = String(v).slice(0, f.max || 80);
+  }
+  if (ent === 'outcomes' && rec.type === 'مشروع منزلي' && rec.loc) errs.push('لا يُسجَّل موقع دقيق للمشروع المنزلي لأنه عنوان منزل. اترك الموقع فارغًا');
+  if (rec.loc && 'district' in rec && !rec.district){ const xy = locXY(rec.loc), d = xy && districtAt(xy[0], xy[1]); if (d) rec.district = d; }
+  return {rec, errs};
+}
+const maxNum = ent => db[ent].reduce((m, r) => Math.max(m, +String(r.id).split('-')[1] || 0), 0);
+const nextId = ent => SCHEMA[ent].pre + '-' + String(maxNum(ent) + 1).padStart(3, '0');
+function removeRec(ent, id){
+  db[ent] = db[ent].filter(r => r.id !== id);
+  if (ent === 'people'){ db.enrolls = db.enrolls.filter(e => e.person !== id); db.outcomes = db.outcomes.filter(o => o.person !== id); }
+  if (ent === 'programs') db.enrolls = db.enrolls.filter(e => e.program !== id);
+}
+function craftUse(name){ return db.people.filter(p => wants(p, name)).length + db.programs.filter(g => g.craft === name).length + db.outcomes.filter(o => o.craft === name).length; }
+function renameCraft(a, b){ for (const p of db.people){ if (p.craft === a) p.craft = b; if (p.craft2 === a) p.craft2 = b; } for (const g of db.programs) if (g.craft === a) g.craft = b; for (const o of db.outcomes) if (o.craft === a) o.craft = b; }
+function linked(ent, id){ if (ent === 'crafts') return craftUse((byId('crafts', id) || {}).name); return ent === 'people' ? enrOf(id).length + outOf(id).length : ent === 'programs' ? db.enrolls.filter(e => e.program === id).length : 0; }
+
+/* ---------- Excel ---------- */
+const xlsxReady = () => typeof ExcelJS !== 'undefined';
+const NO_LIB = 'مكتبة الإكسل لم تُحمَّل. تحقق من الاتصال ثم أعد المحاولة.';
+function headStyle(row){ row.height = 22; row.eachCell(c => { c.font = {bold: true, color: {argb: 'FFFFFFFF'}}; c.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: 'FF102E3A'}}; c.alignment = {vertical: 'middle'}; }); }
+async function buildWorkbook(empty){
+  const wb = new ExcelJS.Workbook(); wb.creator = 'عضيد'; wb.created = new Date();
+  const info = wb.addWorksheet('اقرأني', {views: [{rightToLeft: true}]});
+  info.columns = [{header: 'البند', width: 22}, {header: 'التوضيح', width: 96}];
+  README.forEach(r => info.addRow(r)); headStyle(info.getRow(1));
+  const craftRange = "'" + SCHEMA.crafts.sheet + "'!$B$2:$B$500";
+  const distRange = "'" + LISTS_SHEET + "'!$A$2:$A$" + (DNAMES.length + 1);
+  for (const ent of ORDER){
+    const sc = SCHEMA[ent], ws = wb.addWorksheet(sc.sheet, {views: [{rightToLeft: true, state: 'frozen', ySplit: 1}]});
+    const cols = sc.fields.map(f => ({header: f.l, key: f.k, width: Math.max(13, f.l.length + 5)}));
+    if (ent === 'people') cols.push({header: 'شريحة الدخل (محسوب)', key: '_band', width: 22}, {header: 'مرحلة الرحلة (محسوب)', key: '_stage', width: 22});
+    ws.columns = cols; headStyle(ws.getRow(1));
+    if (!empty || ent === 'crafts') for (const r of db[ent]){
+      const row = {};
+      for (const f of sc.fields){ const v = r[f.k]; row[f.k] = v === '' || v == null ? null : f.t === 'date' ? new Date(v + 'T00:00:00Z') : v; }
+      if (ent === 'people'){ row._band = band(r); row._stage = stage(r); }
+      ws.addRow(row);
+    }
+    sc.fields.forEach((f, i) => {
+      const letter = ws.getColumn(i + 1).letter;
+      if (f.t === 'date') ws.getColumn(i + 1).numFmt = 'yyyy-mm-dd';
+      if (f.t === 'select') ws.dataValidations.add(letter + '2:' + letter + '2000', {type: 'list', allowBlank: !f.req, formulae: ['"' + f.opts.join(',') + '"'], showErrorMessage: true, errorTitle: 'قيمة غير مقبولة', error: 'اختر من القائمة'});
+      if (f.t === 'craft') ws.dataValidations.add(letter + '2:' + letter + '2000', {type: 'list', allowBlank: !f.req, formulae: [craftRange], showErrorMessage: true, errorTitle: 'حرفة غير معروفة', error: 'اختر الحرفة من ورقة الحرف أو أضفها هناك أولًا'});
+      if (f.t === 'district') ws.dataValidations.add(letter + '2:' + letter + '2000', {type: 'list', allowBlank: !f.req, formulae: [distRange], showErrorMessage: true, errorTitle: 'حي غير معروف', error: 'اختر الحي من قائمة أحياء مكة'});
+    });
+  }
+  const st = wb.addWorksheet('الإعدادات', {views: [{rightToLeft: true}]});
+  st.columns = [{header: 'البند', width: 46}, {header: 'القيمة', width: 14}];
+  SETTINGS.forEach(([k, l]) => st.addRow([l, S()[k]])); headStyle(st.getRow(1));
+  const ls = wb.addWorksheet(LISTS_SHEET, {views: [{rightToLeft: true}]});
+  ls.columns = [{header: 'الحي', width: 28}];
+  DNAMES.forEach(n => ls.addRow([n])); headStyle(ls.getRow(1));
+  return wb.xlsx.writeBuffer();
+}
+function cellVal(c){
+  const v = c.value;
+  if (v == null) return '';
+  if (v instanceof Date) return v;
+  if (typeof v === 'object'){ if (Array.isArray(v.richText)) return v.richText.map(t => t.text).join(''); if ('result' in v) return v.result ?? ''; if ('text' in v) return v.text ?? ''; return ''; }
+  return v;
+}
+async function previewImport(buf){
+  const wb = new ExcelJS.Workbook(); await wb.xlsx.load(buf);
+  const ids = Object.fromEntries(ORDER.map(e => [e, new Set(db[e].map(r => r.id))])), cmap = liveCraftMap();
+  const res = {sheets: [], settings: null};
+  for (const ent of ORDER){
+    const sc = SCHEMA[ent], ws = wb.worksheets.find(w => norm(w.name) === norm(sc.sheet));
+    const out = {ent, name: sc.sheet, found: !!ws, add: [], upd: [], same: 0, errs: []};
+    res.sheets.push(out); if (!ws) continue;
+    const map = {};
+    ws.getRow(1).eachCell((c, i) => { const h = normHead(cellVal(c)), f = sc.fields.find(f => normHead(f.l) === h); if (f && !(f.k in map)) map[f.k] = i; });
+    const missing = sc.fields.filter(f => f.req && !(f.k in map)).map(f => f.l);
+    if (missing.length){ out.errs.push({row: 1, msg: 'أعمدة ناقصة: ' + missing.join('، ')}); continue; }
+    const rows = [];
+    for (let n = 2; n <= ws.rowCount; n++){
+      const row = ws.getRow(n), raw = {}; let any = false;
+      for (const [k, i] of Object.entries(map)){ const v = cellVal(row.getCell(i)); raw[k] = v; if (v !== '' && v != null) any = true; }
+      if (any) rows.push({n, raw, id: String(raw.id ?? '').trim().toUpperCase()});
+    }
+    let auto = Math.max(maxNum(ent), ...rows.map(r => +r.id.split('-')[1] || 0));
+    const names = new Set(), seen = new Set(), okId = new RegExp('^' + sc.pre + '-[A-Z0-9]{1,12}$');
+    for (const r of rows){
+      if (r.id && !okId.test(r.id)){ out.errs.push({row: r.n, msg: 'الكود «' + r.id + '» لا يطابق الصيغة ' + sc.pre + '-001'}); continue; }
+      if (r.id && seen.has(r.id)){ out.errs.push({row: r.n, msg: 'الكود ' + r.id + ' مكرر في الملف'}); continue; }
+      const old = r.id ? byId(ent, r.id) : null;
+      const {rec, errs} = coerce(ent, r.raw, ids, cmap);
+      if (old) for (const f of sc.fields) if (f.req && rec[f.k] === '' && old[f.k] !== ''){ const i = errs.indexOf('«' + f.l + '» مطلوب'); if (i >= 0) errs.splice(i, 1); }
+      if (ent === 'crafts' && rec.name){ const k = norm(rec.name), other = db.crafts.find(c => norm(c.name) === k && (!old || c.id !== old.id)); if (other || names.has(k)) errs.push('اسم الحرفة «' + rec.name + '» مكرر'); names.add(k); }
+      if (errs.length){ out.errs.push({row: r.n, msg: errs.join('؛ ')}); continue; }
+      if (old){
+        const merged = {...old}; let changed = false;
+        for (const f of sc.fields) if (f.t !== 'id' && rec[f.k] !== '' && rec[f.k] !== old[f.k]){ merged[f.k] = rec[f.k]; changed = true; }
+        if (changed) out.upd.push(merged); else out.same++;
+        if (ent === 'crafts') cmap.set(norm(merged.name), merged.name);
+        seen.add(r.id);
+      } else {
+        const id = r.id || sc.pre + '-' + String(++auto).padStart(3, '0');
+        out.add.push({id, ...rec}); ids[ent].add(id); seen.add(id);
+        if (ent === 'crafts') cmap.set(norm(rec.name), rec.name);
+      }
+    }
+  }
+  const st = wb.worksheets.find(w => norm(w.name) === norm('الإعدادات'));
+  if (st){
+    const next = {...S()}; let changed = false;
+    st.eachRow((row, n) => { if (n === 1) return; const h = normHead(cellVal(row.getCell(1))), def = SETTINGS.find(s => normHead(s[1]) === h), v = toNum(cellVal(row.getCell(2))); if (def && v !== null && v >= def[2] && v <= def[3] && v !== next[def[0]]){ next[def[0]] = v; changed = true; } });
+    if (changed) res.settings = next;
+  }
+  return res;
+}
+function applyImport(r){
+  for (const s of r.sheets){ for (const rec of s.upd) Object.assign(byId(s.ent, rec.id), rec); db[s.ent].push(...s.add); }
+  if (r.settings) db.settings = r.settings;
+  save();
+}
+async function saveFile(name, buf){
+  if (window.claude && typeof window.claude.use === 'function'){
+    let dl = null; try { dl = await window.claude.use('downloads'); } catch {}
+    if (!dl) return toast('حفظ الملفات غير متاح في هذا العرض. افتح الصفحة في متصفح على الكمبيوتر.', true);
+    try { await dl.save({filename: name, data: new Blob([buf])}); toast('حُفظ الملف ' + name); }
+    catch (e){ const c = e && e.code; toast(c === 'declined' ? 'أُلغي الحفظ.' : c === 'rate_limited' ? 'هناك طلب حفظ مفتوح. أكمله ثم أعد المحاولة.' : c === 'host_unavailable' ? 'هذا التطبيق لا يحفظ الملفات. افتح الصفحة في متصفح على الكمبيوتر.' : 'تعذر حفظ الملف هنا.', true); }
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000); toast('نُزّل الملف ' + name);
+}
+async function exportXlsx(empty){
+  if (!xlsxReady()) return toast(NO_LIB, true);
+  let buf; try { buf = await buildWorkbook(empty); } catch { return toast('تعذر إنشاء ملف الإكسل.', true); }
+  await saveFile(empty ? 'adeid-template.xlsx' : 'adeid-data-' + TODAY + '.xlsx', buf);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const {act, ent, id} = b.dataset;
+  if (act === 'nav') go(b.dataset.v);
+  else if (act === 'step') step(+b.dataset.d);
+  else if (act === 'present') present(true);
+  else if (act === 'legend') showMeanings();
+  else if (act === 'present-end') present(false);
+  else if (act === 'page'){ pager[b.dataset.key] = +b.dataset.p; if (b.dataset.key === 'people') peopleRows(); else if (b.dataset.key === 'crafts') craftTiles(); else render(); }
+  else if (act === 'add'){ const pre = {}; if (b.dataset.person) pre.person = b.dataset.person; if (b.dataset.district) pre.district = b.dataset.district; if (b.dataset.craft) pre.craft = b.dataset.craft; openForm(ent, '', pre); }
+  else if (act === 'craft-people'){ filt = {...FILT0, craft: b.dataset.craft}; pager.people = 1; go('people'); }
+  else if (act === 'place'){ mapState.placing = {kind: b.dataset.kind, key: b.dataset.key, title: b.dataset.title}; $('#map-wrap').classList.add('placing'); drawSide(); toast('انقر على الموقع في الخريطة. تكبير الخريطة يزيد الدقة.'); }
+  else if (act === 'place-cancel'){ mapState.placing = null; $('#map-wrap').classList.remove('placing'); drawSide(); }
+  else if (act === 'edit') openForm(ent, id);
+  else if (act === 'view') viewPerson(id);
+  else if (act === 'close') $('#dlg').close();
+  else if (act === 'del'){
+    if (ent === 'crafts' && linked(ent, id)){ const el = $('#form-error'); el.hidden = false; el.textContent = 'لا يمكن حذف حرفة مستخدمة في ' + linked(ent, id) + ' من السجلات. غيّر تلك السجلات أولًا.'; return; }
+    if (b.dataset.armed){ removeRec(ent, id); save(); $('#dlg').close(); render(); toast('حُذف السجل.'); }
+    else { b.dataset.armed = '1'; const n = linked(ent, id); b.textContent = n ? 'تأكيد الحذف (سجلات مرتبطة: ' + n + ')' : 'تأكيد الحذف'; }
+  }
+  else if (act === 'nominate'){ db.enrolls.push({id: nextId('enrolls'), person: id, program: b.dataset.prog, status: 'مرشّح', attendance: '', certificate: 'لا', date: TODAY, note: 'ترشيح من اقتراح اللوحة'}); save(); render(); viewPerson(id); }
+  else if (act === 'zoom'){ if (b.dataset.z === 'fit'){ mapState.vb = fitBox(); setVB(mapState.vb); } else zoomAt(b.dataset.z === 'in' ? 1 / 1.4 : 1.4); }
+  else if (act === 'map-sel') selectMap({type: 'd', n: b.dataset.n});
+  else if (act === 'map-clear') selectMap(null);
+  else if (act === 'map-to'){ mapState.sel = {type: 'pin', key: b.dataset.pin}; mapState.showP = true; go('map'); }
+  else if (act === 'district-people'){ filt = {...FILT0, district: b.dataset.n, craft: mapState.craft || ''}; pager.people = 1; go('people'); }
+  else if (act === 'export' || act === 'template'){ b.disabled = true; try { await exportXlsx(act === 'template'); } finally { b.disabled = false; } }
+  else if (act === 'apply-import'){ if (pending){ applyImport(pending); pending = null; render(); toast('اعتُمد الاستيراد.'); } }
+  else if (act === 'cancel-import'){ pending = null; render(); }
+  else if (act === 'reset'){
+    if (b.dataset.armed){ db = seed(); save(); pending = null; mapState.vb = null; mapState.sel = null; render(); toast('أُعيدت البيانات التجريبية.'); }
+    else { b.dataset.armed = '1'; b.textContent = 'اضغط مرة أخرى لتأكيد المسح'; }
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'rec-form'){
+    const ent = f.dataset.ent, id = f.dataset.id, {rec, errs} = coerce(ent, Object.fromEntries(new FormData(f)));
+    if (ent === 'crafts' && rec.name && db.crafts.some(c => c.id !== id && norm(c.name) === norm(rec.name))) errs.push('توجد حرفة بالاسم نفسه في الدليل');
+    if (errs.length){ const el = $('#form-error'); el.hidden = false; el.textContent = errs.join('؛ '); return; }
+    if (ent === 'crafts' && id){ const old = byId('crafts', id).name; if (old !== rec.name) renameCraft(old, rec.name); }
+    if (id) Object.assign(byId(ent, id), rec); else db[ent].push({id: nextId(ent), ...rec});
+    save(); $('#dlg').close(); render(); toast(id ? 'حُفظ التعديل.' : 'أُضيف السجل.');
+  } else if (f.id === 'settings-form'){
+    const next = {};
+    for (const [k, l, mn, mx] of SETTINGS){ const v = toNum(f.elements[k].value); if (v === null || v < mn || v > mx) return toast('«' + l + '»: رقم بين ' + mn + ' و' + mx, true); next[k] = v; }
+    db.settings = next; save(); render(); toast('حُفظت المعايير وأُعيد حساب الشرائح.');
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'flt-q'){ filt.q = e.target.value; pager.people = 1; peopleRows(); } else if (e.target.id === 'flt-cq'){ filt.cq = e.target.value; pager.crafts = 1; craftTiles(); } });
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.type === 'radio' && t.closest('.seg')) syncSeg(t.closest('.seg').parentElement);
+  if (t.name === 'flt-band'){ filt.band = t.value; pager.people = 1; peopleRows(); }
+  else if (t.id === 'flt-stage' || t.id === 'flt-district' || t.id === 'flt-craft'){ filt[t.id.slice(4)] = t.value; pager.people = 1; peopleRows(); }
+  else if (t.name === 'flt-cat'){ filt.cat = t.value; pager.crafts = 1; craftTiles(); }
+  else if (t.id === 'map-craft'){ mapState.craft = t.value; if (mapState.sel && mapState.sel.type === 'pin') mapState.sel = null; drawMap(); }
+  else if (t.name === 'map-metric'){ mapState.metric = t.value; drawMap(); }
+  else if (t.id === 'lay-p' || t.id === 'lay-e'){ t.closest('.chip').classList.toggle('on', t.checked); mapState[t.id === 'lay-p' ? 'showP' : 'showE'] = t.checked; if (mapState.sel && mapState.sel.type === 'pin') mapState.sel = null; drawMap(); }
+  else if (t.id === 'xl-file'){
+    const file = t.files && t.files[0]; if (!file) return;
+    if (!xlsxReady()) return toast(NO_LIB, true);
+    if (file.size > 8e6) return toast('الملف أكبر من 8 ميغابايت.', true);
+    try { pending = await previewImport(await file.arrayBuffer()); pending.file = file.name; }
+    catch { pending = null; toast('تعذرت قراءة الملف. تأكد أنه ملف xlsx سليم.', true); }
+    $('#import-preview').innerHTML = pending ? previewHtml(pending) : '';
+  }
+});
+document.addEventListener('keydown', e => {
+  if ($('#dlg').open || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft' && DASH.includes(view)){ e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowRight' && DASH.includes(view)){ e.preventDefault(); step(-1); }
+  else if (e.key === 'Escape' && mapState.placing){ mapState.placing = null; const w = $('#map-wrap'); if (w) w.classList.remove('placing'); drawSide(); }
+  else if (e.key === 'Escape' && document.body.classList.contains('present')) present(false);
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('present')){ document.body.classList.remove('present'); render(); } });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (PAGES.some(p => p.k === v) && v !== view){ view = v; render(); } });
+{ const v = location.hash.slice(1); if (PAGES.some(p => p.k === v)) view = v; }
+render();
+window.addEventListener('resize', () => syncSeg());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncSeg());
+</script>
+</body>
+</html>
